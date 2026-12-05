@@ -1,6 +1,54 @@
 (() => {
   const STORAGE_KEY = 'admission_scholar_waitlist';
   const LAUNCH_STORAGE_KEY = 'admission_scholar_launch_target';
+  const THEME_STORAGE_KEY = 'admission_scholar_theme';
+
+  // Theme management (dark & light mode)
+  const themeToggleBtn = document.getElementById('themeToggle');
+  const themeToggleText = document.getElementById('themeToggleText');
+  const colorSchemeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+
+  function applyTheme(theme) {
+    const resolved = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', resolved);
+
+    if (themeToggleBtn) {
+      const nextMode = resolved === 'light' ? 'dark' : 'light';
+      themeToggleBtn.setAttribute('aria-label', `Switch to ${nextMode} mode`);
+      themeToggleBtn.setAttribute('aria-pressed', String(resolved === 'light'));
+    }
+
+    if (themeToggleText) {
+      themeToggleText.textContent = resolved === 'light' ? 'Dark' : 'Light';
+    }
+  }
+
+  const initialTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyTheme(initialTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+    });
+  }
+
+  if (colorSchemeMedia && typeof colorSchemeMedia.addEventListener === 'function') {
+    colorSchemeMedia.addEventListener('change', (event) => {
+      try {
+        if (localStorage.getItem(THEME_STORAGE_KEY)) return;
+      } catch {
+        // Proceed with system theme
+      }
+      applyTheme(event.matches ? 'light' : 'dark');
+    });
+  }
 
   // Persist a rolling 30-day launch target so the countdown stays consistent across refreshes
   function getLaunchTimestamp() {

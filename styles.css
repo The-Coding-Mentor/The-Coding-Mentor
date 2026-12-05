@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #0b1120;
   --surface: rgba(19, 29, 51, 0.72);
   --surface-strong: rgba(25, 38, 66, 0.9);
@@ -6,12 +7,43 @@
   --border-accent: rgba(217, 167, 74, 0.38);
   --text: #f8fafc;
   --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+  --pill-text: #cbd5e1;
   --accent: #e0ad4f;
   --accent-soft: rgba(224, 173, 79, 0.14);
+  --btn-text: #0b1120;
+  --grid-line: rgba(148, 163, 184, 0.05);
+  --glow-top: rgba(224, 173, 79, 0.18);
+  --glow-bottom: rgba(56, 189, 248, 0.12);
+  --sep-color: rgba(148, 163, 184, 0.45);
+  --card-shadow: none;
   --success: #34d399;
   --error: #f87171;
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8f5ef;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --border: rgba(15, 23, 42, 0.1);
+  --border-accent: rgba(168, 110, 14, 0.38);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+  --pill-text: #334155;
+  --accent: #a66b0a;
+  --accent-soft: rgba(180, 120, 18, 0.12);
+  --btn-text: #ffffff;
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --glow-top: rgba(217, 155, 42, 0.16);
+  --glow-bottom: rgba(56, 189, 248, 0.14);
+  --sep-color: rgba(100, 116, 139, 0.45);
+  --card-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+  --success: #047857;
+  --error: #dc2626;
 }
 
 *,
@@ -35,6 +67,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   position: relative;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Subtle architectural grid and warm ambient light */
@@ -42,8 +75,8 @@ body {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
   pointer-events: none;
@@ -64,7 +97,7 @@ body {
   top: -180px;
   left: 50%;
   transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(224, 173, 79, 0.18), transparent 70%);
+  background: radial-gradient(circle, var(--glow-top), transparent 70%);
 }
 
 .bg-glow-bottom {
@@ -72,7 +105,7 @@ body {
   height: 480px;
   bottom: -220px;
   right: -120px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.12), transparent 70%);
+  background: radial-gradient(circle, var(--glow-bottom), transparent 70%);
 }
 
 .page-shell {
@@ -126,6 +159,12 @@ body {
   letter-spacing: -0.01em;
 }
 
+.topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -136,8 +175,55 @@ body {
   border: 1px solid var(--border);
   font-size: 0.82rem;
   font-weight: 500;
-  color: #cbd5e1;
+  color: var(--pill-text);
   backdrop-filter: blur(10px);
+  box-shadow: var(--card-shadow);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--pill-text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--card-shadow);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-accent);
+  color: var(--text);
+}
+
+.theme-toggle:active {
+  transform: translateY(1px);
+}
+
+.theme-toggle svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+}
+
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-moon {
+  display: block;
 }
 
 .status-dot {
@@ -216,10 +302,12 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   backdrop-filter: blur(12px);
+  box-shadow: var(--card-shadow);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .countdown-value {
@@ -241,7 +329,7 @@ body {
 .countdown-sep {
   font-size: 1.5rem;
   font-weight: 600;
-  color: rgba(148, 163, 184, 0.45);
+  color: var(--sep-color);
   padding-bottom: 14px;
 }
 
@@ -260,7 +348,8 @@ body {
   border-radius: 14px;
   background: var(--surface-strong);
   border: 1px solid var(--border);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
 }
 
 .notify-form:focus-within {
@@ -281,7 +370,7 @@ body {
 }
 
 .notify-form input::placeholder {
-  color: #64748b;
+  color: var(--text-subtle);
 }
 
 .notify-form button {
@@ -293,13 +382,13 @@ body {
   border: none;
   border-radius: 10px;
   background: var(--accent);
-  color: #0b1120;
+  color: var(--btn-text);
   font-family: inherit;
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.15s ease, filter 0.15s ease;
+  transition: transform 0.15s ease, filter 0.15s ease, background-color 0.25s ease;
 }
 
 .notify-form button:hover {
@@ -346,7 +435,8 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   backdrop-filter: blur(12px);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.25s ease;
 }
 
 .pillar-card:hover {
@@ -392,12 +482,12 @@ body {
   padding-top: 20px;
   border-top: 1px solid var(--border);
   font-size: 0.84rem;
-  color: #64748b;
+  color: var(--text-subtle);
   flex-wrap: wrap;
 }
 
 .footer-links a {
-  color: #94a3b8;
+  color: var(--text-muted);
   text-decoration: none;
   transition: color 0.15s ease;
 }
@@ -437,6 +527,10 @@ body {
   .page-shell {
     padding: 20px 16px 28px;
     gap: 36px;
+  }
+
+  .status-pill {
+    display: none;
   }
 
   .notify-form {
