@@ -1,0 +1,920 @@
+[
+  {
+    "slug": "iit-bombay",
+    "name": "Indian Institute of Technology Bombay",
+    "short_name": "IIT Bombay",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "ownership": "Government",
+    "established_year": 1958,
+    "nirf_rank": 3,
+    "nirf_category": "Engineering",
+    "rating_avg": 4.8,
+    "review_count": 2,
+    "streams": ["Engineering", "Management", "Design", "Science"],
+    "exams_accepted": ["JEE Advanced", "GATE", "CAT", "UCEED", "CEED"],
+    "total_fees_min": 800000,
+    "total_fees_max": 1000000,
+    "avg_package_lpa": 23.5,
+    "highest_package_lpa": 168.0,
+    "website": "https://www.iitb.ac.in",
+    "brochure_url": "https://www.iitb.ac.in/newacadhome/ug.jsp",
+    "approvals": ["Institute of National Importance", "AICTE", "UGC"],
+    "campus_size": "550 Acres (Powai)",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Powai lakeside residential campus with world-class research labs",
+      "Strong startup ecosystem via SINE incubator and alumni network",
+      "Merit-cum-Means & SC/ST/PwD full tuition waiver schemes"
+    ],
+    "overview": "IIT Bombay is one of India's premier Institutes of National Importance, recognized globally for computer science, engineering, design (IDC), and management (SJMSOM) programs.",
+    "courses": [
+      { "name": "B.Tech Computer Science & Engineering", "degree": "B.Tech", "stream": "Engineering", "duration": "4 Years", "total_fees": 910000, "eligibility": "10+2 PCM (75%+) + JEE Advanced", "intake": 171, "exam_required": "JEE Advanced" },
+      { "name": "B.Des (Bachelor of Design)", "degree": "B.Des", "stream": "Design", "duration": "4 Years", "total_fees": 910000, "eligibility": "10+2 + UCEED", "intake": 45, "exam_required": "UCEED" },
+      { "name": "MBA (SJMSOM)", "degree": "MBA", "stream": "Management", "duration": "2 Years", "total_fees": 1450000, "eligibility": "Bachelor's Degree + CAT", "intake": 152, "exam_required": "CAT" }
+    ],
+    "cutoffs": [
+      { "exam_name": "JEE Advanced", "program": "B.Tech CSE", "category": "General", "year": 2025, "closing_rank": "68", "percentile_or_score": "AIR 1–68" },
+      { "exam_name": "JEE Advanced", "program": "B.Tech Electrical", "category": "General", "year": 2025, "closing_rank": "496", "percentile_or_score": "AIR 1–496" },
+      { "exam_name": "CAT", "program": "MBA (SJMSOM)", "category": "General", "year": 2025, "closing_rank": "Shortlist", "percentile_or_score": "98.5+ %ile" }
+    ],
+    "scholarships": [
+      { "title": "Merit-cum-Means (MCM) Scholarship", "provider": "IIT Bombay / MoE", "amount_summary": "Full tuition waiver + ₹1,000/month stipend", "eligibility": "Annual family income below ₹5 Lakh & SPI >= 6.0", "deadline": "October", "apply_url": "https://www.iitb.ac.in" },
+      { "title": "Central Sector Top Class Scholarship", "provider": "Govt. of India", "amount_summary": "Full tuition + living & books allowance", "eligibility": "SC/ST students meeting income ceiling", "deadline": "November", "apply_url": "https://scholarships.gov.in" }
+    ],
+    "reviews": [
+      { "author_name": "Aarav Kulkarni", "program": "B.Tech Electrical", "graduation_year": 2024, "overall_rating": 4.9, "academics_rating": 4.8, "placements_rating": 5.0, "infra_rating": 4.7, "campus_rating": 4.9, "title": "Unmatched peer group and research exposure", "pros": "Top global recruiters, Mood Indigo & Techfest culture, strong alumni mentorship.", "cons": "Academic grading in core courses can feel intense.", "verified": true },
+      { "author_name": "Sneha Nair", "program": "MBA SJMSOM", "graduation_year": 2025, "overall_rating": 4.7, "academics_rating": 4.7, "placements_rating": 4.8, "infra_rating": 4.6, "campus_rating": 4.8, "title": "High ROI tech-management MBA", "pros": "Small batch size ensures personal faculty attention and strong consulting/product roles.", "cons": "Limited off-campus nightlife near Powai.", "verified": true }
+    ],
+    "questions": [
+      { "author_name": "Rohan S.", "question": "Does IIT Bombay provide 100% tuition fee waiver for low-income families?", "answer": "Yes. Under Government of India IIT fee remission norms, students with annual family income below ₹1 Lakh receive a 100% tuition fee waiver, and ₹1–5 Lakh receive a two-thirds waiver.", "answered_by": "Admission Scholar Counselor" }
+    ]
+  },
+  {
+    "slug": "iit-delhi",
+    "name": "Indian Institute of Technology Delhi",
+    "short_name": "IIT Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "ownership": "Government",
+    "established_year": 1961,
+    "nirf_rank": 2,
+    "nirf_category": "Engineering",
+    "rating_avg": 4.8,
+    "review_count": 1,
+    "streams": ["Engineering", "Management", "Design", "Science"],
+    "exams_accepted": ["JEE Advanced", "GATE", "CAT", "JAM"],
+    "total_fees_min": 850000,
+    "total_fees_max": 1100000,
+    "avg_package_lpa": 24.0,
+    "highest_package_lpa": 150.0,
+    "website": "https://home.iitd.ac.in",
+    "brochure_url": "https://home.iitd.ac.in/academics.php",
+    "approvals": ["Institute of National Importance", "UGC", "AICTE"],
+    "campus_size": "325 Acres (Hauz Khas)",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Prime South Delhi location in Hauz Khas with metro connectivity",
+      "Leading hub for AI, Robotics, Policy, and Entrepreneurship (FITT)",
+      "Extensive international exchange programs across Europe & Asia"
+    ],
+    "overview": "IIT Delhi is renowned for engineering, applied research, management studies (DMS), and design innovation in the heart of New Delhi.",
+    "courses": [
+      { "name": "B.Tech Computer Science & Engineering", "degree": "B.Tech", "stream": "Engineering", "duration": "4 Years", "total_fees": 920000, "eligibility": "10+2 PCM + JEE Advanced", "intake": 99, "exam_required": "JEE Advanced" },
+      { "name": "B.Tech Mathematics & Computing", "degree": "B.Tech", "stream": "Engineering", "duration": "4 Years", "total_fees": 920000, "eligibility": "10+2 PCM + JEE Advanced", "intake": 75, "exam_required": "JEE Advanced" },
+      { "name": "MBA (DMS IIT Delhi)", "degree": "MBA", "stream": "Management", "duration": "2 Years", "total_fees": 1120000, "eligibility": "Graduation + CAT", "intake": 115, "exam_required": "CAT" }
+    ],
+    "cutoffs": [
+      { "exam_name": "JEE Advanced", "program": "B.Tech CSE", "category": "General", "year": 2025, "closing_rank": "116", "percentile_or_score": "AIR 1–116" },
+      { "exam_name": "CAT", "program": "MBA (DMS)", "category": "General", "year": 2025, "closing_rank": "Shortlist", "percentile_or_score": "98+ %ile" }
+    ],
+    "scholarships": [
+      { "title": "IIT Delhi Merit-cum-Means & Donor Awards", "provider": "IIT Delhi Endowment", "amount_summary": "Tuition remission + ₹1,000–₹2,500/month", "eligibility": "Income & academic merit based", "deadline": "September", "apply_url": "https://home.iitd.ac.in" }
+    ],
+    "reviews": [
+      { "author_name": "Kunal Verma", "program": "B.Tech Mathematics & Computing", "graduation_year": 2025, "overall_rating": 4.8, "academics_rating": 4.9, "placements_rating": 4.9, "infra_rating": 4.6, "campus_rating": 4.8, "title": "Incredible location and quant/tech placements", "pros": "Hauz Khas accessibility, stellar math/CS curriculum, high quant and software offers.", "cons": "Some older hostels are tight on space.", "verified": true }
+    ],
+    "questions": [
+      { "author_name": "Ananya M.", "question": "Are non-engineers eligible for DMS IIT Delhi MBA?", "answer": "Yes, DMS IIT Delhi accepts candidates from any bachelor's discipline (minimum 60% or 6.0 CGPA) with a valid CAT score.", "answered_by": "DMS Alumni" }
+    ]
+  },
+  {
+    "slug": "iit-madras",
+    "name": "Indian Institute of Technology Madras",
+    "short_name": "IIT Madras",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "ownership": "Government",
+    "established_year": 1959,
+    "nirf_rank": 1,
+    "nirf_category": "Overall & Engineering",
+    "rating_avg": 4.9,
+    "review_count": 1,
+    "streams": ["Engineering", "Management", "Science", "Data Science"],
+    "exams_accepted": ["JEE Advanced", "GATE", "CAT", "BS Qualifier"],
+    "total_fees_min": 820000,
+    "total_fees_max": 1000000,
+    "avg_package_lpa": 22.0,
+    "highest_package_lpa": 130.0,
+    "website": "https://www.iitm.ac.in",
+    "brochure_url": "https://www.iitm.ac.in/academics",
+    "approvals": ["Institute of National Importance", "UGC", "AICTE"],
+    "campus_size": "617 Acres (Guindy Forest)",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Ranked #1 overall in NIRF for consecutive years",
+      "IITM Research Park & pioneering BS in Data Science online degree",
+      "Lush 617-acre eco-friendly residential campus"
+    ],
+    "overview": "IIT Madras leads Indian higher education in deep-tech research, aerospace, data science, and industry-linked innovation through the IITM Research Park.",
+    "courses": [
+      { "name": "B.Tech Computer Science & Engineering", "degree": "B.Tech", "stream": "Engineering", "duration": "4 Years", "total_fees": 890000, "eligibility": "10+2 PCM + JEE Advanced", "intake": 88, "exam_required": "JEE Advanced" },
+      { "name": "BS in Data Science & Applications", "degree": "B.S.", "stream": "Data Science", "duration": "3-4 Years", "total_fees": 320000, "eligibility": "10+2 + IITM Qualifier", "intake": 5000, "exam_required": "BS Qualifier" },
+      { "name": "MBA (DoMS IIT Madras)", "degree": "MBA", "stream": "Management", "duration": "2 Years", "total_fees": 960000, "eligibility": "Bachelor's + CAT", "intake": 75, "exam_required": "CAT" }
+    ],
+    "cutoffs": [
+      { "exam_name": "JEE Advanced", "program": "B.Tech CSE", "category": "General", "year": 2025, "closing_rank": "159", "percentile_or_score": "AIR 1–159" },
+      { "exam_name": "JEE Advanced", "program": "B.Tech Mechanical", "category": "General", "year": 2025, "closing_rank": "2450", "percentile_or_score": "AIR 1–2450" }
+    ],
+    "scholarships": [
+      { "title": "Institute Merit-cum-Means & Inspire Scholarships", "provider": "IIT Madras / DST", "amount_summary": "67%–100% tuition remission + ₹1,000/month", "eligibility": "Family income criteria & academic standing", "deadline": "October", "apply_url": "https://www.iitm.ac.in" }
+    ],
+    "reviews": [
+      { "author_name": "Pranav Subramanian", "program": "B.Tech Mechanical", "graduation_year": 2024, "overall_rating": 4.9, "academics_rating": 4.9, "placements_rating": 4.8, "infra_rating": 4.9, "campus_rating": 5.0, "title": "Best research park and serene campus life", "pros": "Calm forested campus, Hyperloop/Formula student teams, flexible interdisciplinary electives.", "cons": "Chennai summers are humid.", "verified": true }
+    ],
+    "questions": [
+      { "author_name": "Meera K.", "question": "Can I pursue the IITM BS in Data Science alongside another offline degree?", "answer": "Yes, the IIT Madras BS in Data Science & Applications is specifically designed so students can pursue it standalone or alongside an on-campus degree.", "answered_by": "Admission Scholar Counselor" }
+    ]
+  },
+  {
+    "slug": "nit-trichy",
+    "name": "National Institute of Technology Tiruchirappalli",
+    "short_name": "NIT Trichy",
+    "city": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "ownership": "Government",
+    "established_year": 1964,
+    "nirf_rank": 9,
+    "nirf_category": "Engineering",
+    "rating_avg": 4.6,
+    "review_count": 1,
+    "streams": ["Engineering", "Management", "Architecture"],
+    "exams_accepted": ["JEE Main", "GATE", "CAT", "NIMCET"],
+    "total_fees_min": 550000,
+    "total_fees_max": 720000,
+    "avg_package_lpa": 15.8,
+    "highest_package_lpa": 64.0,
+    "website": "https://www.nitt.edu",
+    "brochure_url": "https://www.nitt.edu/home/academics/",
+    "approvals": ["Institute of National Importance", "AICTE", "UGC"],
+    "campus_size": "800 Acres",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Top-ranked NIT in India accepting JEE Main ranks",
+      "Strong core engineering & software placement track record",
+      "50% Home State & 50% Other State JoSAA seat allocation"
+    ],
+    "overview": "NIT Trichy is the flagship National Institute of Technology in India, offering top-tier engineering, architecture, MCA, and MBA programs via JEE Main and national tests.",
+    "courses": [
+      { "name": "B.Tech Computer Science & Engineering", "degree": "B.Tech", "stream": "Engineering", "duration": "4 Years", "total_fees": 625000, "eligibility": "10+2 PCM + JEE Main", "intake": 115, "exam_required": "JEE Main" },
+      { "name": "B.Arch", "degree": "B.Arch", "stream": "Architecture", "duration": "5 Years", "total_fees": 740000, "eligibility": "10+2 + JEE Main Paper 2", "intake": 46, "exam_required": "JEE Main" }
+    ],
+    "cutoffs": [
+      { "exam_name": "JEE Main", "program": "B.Tech CSE (Other State)", "category": "General", "year": 2025, "closing_rank": "1224", "percentile_or_score": "99.9+ %ile" },
+      { "exam_name": "JEE Main", "program": "B.Tech ECE (Other State)", "category": "General", "year": 2025, "closing_rank": "3800", "percentile_or_score": "99.7+ %ile" }
+    ],
+    "scholarships": [
+      { "title": "NIT Tuition Fee Waiver (EWS/OBC/SC/ST)", "provider": "Ministry of Education", "amount_summary": "67%–100% tuition waiver based on family income", "eligibility": "Family income < ₹5 Lakh (full waiver < ₹1 Lakh)", "deadline": "October", "apply_url": "https://scholarships.gov.in" }
+    ],
+    "reviews": [
+      { "author_name": "Siddharth Rao", "program": "B.Tech ECE", "graduation_year": 2024, "overall_rating": 4.6, "academics_rating": 4.5, "placements_rating": 4.8, "infra_rating": 4.4, "campus_rating": 4.7, "title": "Best ROI among JEE Main colleges", "pros": "Festember & Pragyan fests, excellent semiconductor and SDE placements.", "cons": "Campus is slightly outside the main city.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "bits-pilani",
+    "name": "Birla Institute of Technology and Science, Pilani",
+    "short_name": "BITS Pilani",
+    "city": "Pilani",
+    "state": "Rajasthan",
+    "ownership": "Deemed",
+    "established_year": 1964,
+    "nirf_rank": 20,
+    "nirf_category": "Engineering",
+    "rating_avg": 4.7,
+    "review_count": 1,
+    "streams": ["Engineering", "Management", "Pharmacy", "Science"],
+    "exams_accepted": ["BITSAT", "GATE", "CAT"],
+    "total_fees_min": 2100000,
+    "total_fees_max": 2650000,
+    "avg_package_lpa": 20.4,
+    "highest_package_lpa": 60.75,
+    "website": "https://www.bits-pilani.ac.in",
+    "brochure_url": "https://www.bitsadmission.com",
+    "approvals": ["Institute of Eminence", "UGC", "NAAC A"],
+    "campus_size": "328 Acres",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Zero reservation policy — purely merit-based BITSAT admission",
+      "0% mandatory attendance & Practice School industry internships",
+      "Dual-degree M.Sc + B.E. pathway after 1st year CGPA"
+    ],
+    "overview": "BITS Pilani is an Institute of Eminence famous for its flexible curriculum, Practice School corporate internships, startup founders, and merit-only BITSAT admissions.",
+    "courses": [
+      { "name": "B.E. Computer Science", "degree": "B.E.", "stream": "Engineering", "duration": "4 Years", "total_fees": 2450000, "eligibility": "10+2 PCM (75%+) + BITSAT", "intake": 180, "exam_required": "BITSAT" },
+      { "name": "M.Sc Economics + B.E. Dual Degree", "degree": "Dual Degree", "stream": "Engineering", "duration": "5 Years", "total_fees": 2950000, "eligibility": "10+2 PCM + BITSAT", "intake": 120, "exam_required": "BITSAT" }
+    ],
+    "cutoffs": [
+      { "exam_name": "BITSAT", "program": "B.E. Computer Science", "category": "General (Merit)", "year": 2025, "closing_rank": "327 / 390", "percentile_or_score": "327+ Marks" },
+      { "exam_name": "BITSAT", "program": "B.E. ECE", "category": "General (Merit)", "year": 2025, "closing_rank": "287 / 390", "percentile_or_score": "287+ Marks" }
+    ],
+    "scholarships": [
+      { "title": "BITS Merit & Merit-cum-Need (MCN) Scholarship", "provider": "BITS Pilani", "amount_summary": "15% to 100% tuition fee waiver", "eligibility": "Top CGPA holders (Merit) or family income <= ₹15 Lakh (MCN)", "deadline": "Every Semester", "apply_url": "https://www.bits-pilani.ac.in" }
+    ],
+    "reviews": [
+      { "author_name": "Ishaan Agarwal", "program": "B.E. CSE", "graduation_year": 2024, "overall_rating": 4.7, "academics_rating": 4.7, "placements_rating": 4.9, "infra_rating": 4.5, "campus_rating": 4.8, "title": "Flexibility and alumni mafia are real", "pros": "Zero attendance rule gives freedom to build projects/startups; 6-month PS-2 internship often converts to PPO.", "cons": "High tuition fees compared to IITs/NITs.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "iiit-hyderabad",
+    "name": "International Institute of Information Technology Hyderabad",
+    "short_name": "IIIT Hyderabad",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "ownership": "Deemed",
+    "established_year": 1998,
+    "nirf_rank": 47,
+    "nirf_category": "Engineering",
+    "rating_avg": 4.7,
+    "review_count": 1,
+    "streams": ["Engineering", "Data Science"],
+    "exams_accepted": ["JEE Main", "UGEE", "PGEE"],
+    "total_fees_min": 1600000,
+    "total_fees_max": 2000000,
+    "avg_package_lpa": 26.3,
+    "highest_package_lpa": 102.0,
+    "website": "https://www.iiit.ac.in",
+    "brochure_url": "https://ugadmissions.iiit.ac.in",
+    "approvals": ["UGC", "NAAC A++", "AICTE"],
+    "campus_size": "66 Acres (Gachibowli)",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Coding & AI research culture starting from Semester 1",
+      "Multiple entry modes: JEE Main, UGEE (Dual Degree), Olympiad",
+      "Located inside Hyderabad's Gachibowli IT corridor"
+    ],
+    "overview": "IIIT Hyderabad is a research-focused computing university known for producing top competitive programmers, AI researchers, and software engineers.",
+    "courses": [
+      { "name": "B.Tech Computer Science & Engineering", "degree": "B.Tech", "stream": "Engineering", "duration": "4 Years", "total_fees": 1600000, "eligibility": "10+2 PCM + JEE Main", "intake": 100, "exam_required": "JEE Main" },
+      { "name": "B.Tech + MS by Research (CSE)", "degree": "Dual Degree", "stream": "Engineering", "duration": "5 Years", "total_fees": 2000000, "eligibility": "10+2 + UGEE + Interview", "intake": 45, "exam_required": "UGEE" }
+    ],
+    "cutoffs": [
+      { "exam_name": "JEE Main", "program": "B.Tech CSE", "category": "General", "year": 2025, "closing_rank": "1550", "percentile_or_score": "99.9+ %ile" }
+    ],
+    "scholarships": [
+      { "title": "IIITH SBI/Alumni Need-Based Assistance", "provider": "IIIT Hyderabad", "amount_summary": "Partial to full tuition loan/grant support", "eligibility": "Merit & demonstrated financial need", "deadline": "August", "apply_url": "https://www.iiit.ac.in" }
+    ],
+    "reviews": [
+      { "author_name": "Tanvi Reddy", "program": "B.Tech CSE", "graduation_year": 2025, "overall_rating": 4.7, "academics_rating": 4.9, "placements_rating": 4.9, "infra_rating": 4.4, "campus_rating": 4.4, "title": "Best CS curriculum without unnecessary first-year subjects", "pros": "No chemistry/workshop clutter in year 1; strong open-source & GSoC culture.", "cons": "Smaller campus and fewer non-tech clubs.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "vit-vellore",
+    "name": "Vellore Institute of Technology",
+    "short_name": "VIT Vellore",
+    "city": "Vellore",
+    "state": "Tamil Nadu",
+    "ownership": "Deemed",
+    "established_year": 1984,
+    "nirf_rank": 11,
+    "nirf_category": "Engineering",
+    "rating_avg": 4.2,
+    "review_count": 1,
+    "streams": ["Engineering", "Management", "Design", "Law"],
+    "exams_accepted": ["VITEEE", "GATE", "CAT", "CLAT"],
+    "total_fees_min": 790000,
+    "total_fees_max": 1980000,
+    "avg_package_lpa": 9.9,
+    "highest_package_lpa": 88.0,
+    "website": "https://vit.ac.in",
+    "brochure_url": "https://vit.ac.in/admissions",
+    "approvals": ["Institute of Eminence", "UGC", "NAAC A++", "ABET"],
+    "campus_size": "372 Acres",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "FFCS (Fully Flexible Credit System) to pick courses & professors",
+      "Large international student community & semester abroad programs",
+      "Fee Categories 1 to 5 based on VITEEE rank"
+    ],
+    "overview": "VIT Vellore is one of India's top private deemed universities offering flexible credit-based engineering, management, and law degrees with wide recruiter participation.",
+    "courses": [
+      { "name": "B.Tech Computer Science & Engineering", "degree": "B.Tech", "stream": "Engineering", "duration": "4 Years", "total_fees": 792000, "eligibility": "10+2 PCM + VITEEE", "intake": 1200, "exam_required": "VITEEE" },
+      { "name": "MBA (VIT Business School)", "degree": "MBA", "stream": "Management", "duration": "2 Years", "total_fees": 700000, "eligibility": "Graduation + CAT/XAT/MAT", "intake": 180, "exam_required": "CAT" }
+    ],
+    "cutoffs": [
+      { "exam_name": "VITEEE", "program": "B.Tech CSE (Category 1)", "category": "General", "year": 2025, "closing_rank": "950", "percentile_or_score": "Rank < 1,000" }
+    ],
+    "scholarships": [
+      { "title": "GV School Development Programme (GVSDP)", "provider": "VIT Vellore", "amount_summary": "25% to 100% tuition waiver for top VITEEE ranks", "eligibility": "VITEEE Rank 1–1,000 & State Board Toppers", "deadline": "Counselling Round", "apply_url": "https://vit.ac.in" }
+    ],
+    "reviews": [
+      { "author_name": "Raghav Joshi", "program": "B.Tech CSE", "graduation_year": 2024, "overall_rating": 4.2, "academics_rating": 4.2, "placements_rating": 4.3, "infra_rating": 4.5, "campus_rating": 4.1, "title": "Great infrastructure if you stay in top 15% of batch", "pros": "Clean campus, FFCS flexibility, huge variety of tech clubs.", "cons": "Large batch size increases placement competition; strict hostel curfew.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "dtu-delhi",
+    "name": "Delhi Technological University",
+    "short_name": "DTU Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "ownership": "Government",
+    "established_year": 1941,
+    "nirf_rank": 27,
+    "nirf_category": "Engineering",
+    "rating_avg": 4.5,
+    "review_count": 1,
+    "streams": ["Engineering", "Management", "Design"],
+    "exams_accepted": ["JEE Main", "UCEED", "CAT", "GATE"],
+    "total_fees_min": 940000,
+    "total_fees_max": 1050000,
+    "avg_package_lpa": 15.4,
+    "highest_package_lpa": 82.0,
+    "website": "https://dtu.ac.in",
+    "brochure_url": "https://jacdelhi.admissions.nic.in",
+    "approvals": ["UGC", "AICTE", "NAAC A"],
+    "campus_size": "164 Acres (Rohini)",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "85% seats reserved for Delhi region students via JAC Delhi",
+      "Strong software, consulting, and non-tech placement culture",
+      "Legacy campus formerly known as Delhi College of Engineering (DCE)"
+    ],
+    "overview": "DTU (formerly DCE) is a leading state government engineering university in North Delhi known for strong corporate placements and vibrant technical/cultural societies.",
+    "courses": [
+      { "name": "B.Tech Computer Engineering", "degree": "B.Tech", "stream": "Engineering", "duration": "4 Years", "total_fees": 960000, "eligibility": "10+2 PCM + JEE Main (JAC Delhi)", "intake": 470, "exam_required": "JEE Main" },
+      { "name": "B.Des", "degree": "B.Des", "stream": "Design", "duration": "4 Years", "total_fees": 940000, "eligibility": "10+2 + UCEED", "intake": 75, "exam_required": "UCEED" }
+    ],
+    "cutoffs": [
+      { "exam_name": "JEE Main", "program": "B.Tech COE (Delhi Region)", "category": "General", "year": 2025, "closing_rank": "13200", "percentile_or_score": "99.1+ %ile" },
+      { "exam_name": "JEE Main", "program": "B.Tech COE (Outside Delhi)", "category": "General", "year": 2025, "closing_rank": "4800", "percentile_or_score": "99.7+ %ile" }
+    ],
+    "scholarships": [
+      { "title": "Delhi Govt Merit-cum-Means (e-District)", "provider": "Govt. of NCT Delhi", "amount_summary": "25%–100% tuition fee reimbursement", "eligibility": "Delhi residents with ration card / income < ₹6 Lakh", "deadline": "December", "apply_url": "https://edistrict.delhigovt.nic.in" }
+    ],
+    "reviews": [
+      { "author_name": "Harsh Vardhan", "program": "B.Tech Software Engineering", "graduation_year": 2024, "overall_rating": 4.5, "academics_rating": 4.2, "placements_rating": 4.7, "infra_rating": 4.4, "campus_rating": 4.7, "title": "Chill academics and strong placements", "pros": "Easy-going attendance gives time for DSA/internships; top product companies visit.", "cons": "Hostel seats are tough to get for Delhi residents.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "iim-ahmedabad",
+    "name": "Indian Institute of Management Ahmedabad",
+    "short_name": "IIM Ahmedabad",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "ownership": "Government",
+    "established_year": 1961,
+    "nirf_rank": 1,
+    "nirf_category": "Management",
+    "rating_avg": 4.9,
+    "review_count": 1,
+    "streams": ["Management"],
+    "exams_accepted": ["CAT", "GMAT"],
+    "total_fees_min": 2500000,
+    "total_fees_max": 3300000,
+    "avg_package_lpa": 34.4,
+    "highest_package_lpa": 115.0,
+    "website": "https://www.iima.ac.in",
+    "brochure_url": "https://www.iima.ac.in/academics/mba",
+    "approvals": ["Institute of National Importance", "EQUIS"],
+    "campus_size": "102 Acres (Vastrapur)",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Ranked #1 Management Institute in India (NIRF)",
+      "Harvard-style case-based pedagogy in Louis Kahn iconic campus",
+      "Need-based financial aid covering up to 100% of tuition"
+    ],
+    "overview": "IIM Ahmedabad is India's premier business school, celebrated globally for case-method management education, policy research, and executive leadership.",
+    "courses": [
+      { "name": "MBA (PGP)", "degree": "MBA", "stream": "Management", "duration": "2 Years", "total_fees": 2650000, "eligibility": "Bachelor's Degree + CAT + AWT-PI", "intake": 405, "exam_required": "CAT" },
+      { "name": "MBA-FABM (Food & Agribusiness)", "degree": "MBA", "stream": "Management", "duration": "2 Years", "total_fees": 2650000, "eligibility": "Bachelor's + CAT", "intake": 47, "exam_required": "CAT" }
+    ],
+    "cutoffs": [
+      { "exam_name": "CAT", "program": "MBA (PGP)", "category": "General", "year": 2025, "closing_rank": "Shortlist", "percentile_or_score": "99.5+ %ile (Academic diversity weighted)" }
+    ],
+    "scholarships": [
+      { "title": "IIMA Special Need-Based Scholarship (SNBS)", "provider": "IIM Ahmedabad", "amount_summary": "Up to 100% tuition fee waiver", "eligibility": "Gross annual family income < ₹15 Lakh", "deadline": "Term 1", "apply_url": "https://www.iima.ac.in" }
+    ],
+    "reviews": [
+      { "author_name": "Neha Kapoor", "program": "MBA PGP", "graduation_year": 2024, "overall_rating": 4.9, "academics_rating": 5.0, "placements_rating": 5.0, "infra_rating": 4.8, "campus_rating": 4.9, "title": "Transformative case-method rigor", "pros": "Unrivaled consulting & finance placements, diverse peer cohort, red-brick heritage campus.", "cons": "Very tight academic schedule in Term 1.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "iim-bangalore",
+    "name": "Indian Institute of Management Bangalore",
+    "short_name": "IIM Bangalore",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "ownership": "Government",
+    "established_year": 1973,
+    "nirf_rank": 2,
+    "nirf_category": "Management",
+    "rating_avg": 4.9,
+    "review_count": 1,
+    "streams": ["Management", "Public Policy"],
+    "exams_accepted": ["CAT", "GMAT", "GRE"],
+    "total_fees_min": 2450000,
+    "total_fees_max": 3100000,
+    "avg_package_lpa": 35.9,
+    "highest_package_lpa": 110.0,
+    "website": "https://www.iimb.ac.in",
+    "brochure_url": "https://www.iimb.ac.in/programmes/mba",
+    "approvals": ["Institute of National Importance", "EQUIS"],
+    "campus_size": "100 Acres (Bannerghatta Rd)",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Located in India's startup capital with NSRCEL incubator",
+      "Strong focus on work experience, product management & consulting",
+      "Extensive international exchange network across 100+ partner schools"
+    ],
+    "overview": "IIM Bangalore blends academic rigor with Bengaluru's technology and venture ecosystem, making it a top destination for consulting, product, and strategy careers.",
+    "courses": [
+      { "name": "MBA (PGP)", "degree": "MBA", "stream": "Management", "duration": "2 Years", "total_fees": 2450000, "eligibility": "Bachelor's + CAT + WAT-PI", "intake": 520, "exam_required": "CAT" },
+      { "name": "MBA in Business Analytics (PGPBA)", "degree": "MBA", "stream": "Management", "duration": "2 Years", "total_fees": 2450000, "eligibility": "Bachelor's + CAT", "intake": 75, "exam_required": "CAT" }
+    ],
+    "cutoffs": [
+      { "exam_name": "CAT", "program": "MBA (PGP)", "category": "General", "year": 2025, "closing_rank": "Shortlist", "percentile_or_score": "99.2+ %ile" }
+    ],
+    "scholarships": [
+      { "title": "IIMB Financial Aid & Aditya Birla Scholarship", "provider": "IIMB / Corporate Partners", "amount_summary": "20%–100% tuition aid / ₹1.75L+ award", "eligibility": "Family income < ₹8 Lakh or top merit rank", "deadline": "August", "apply_url": "https://www.iimb.ac.in" }
+    ],
+    "reviews": [
+      { "author_name": "Vikramaditya Sen", "program": "MBA PGP", "graduation_year": 2024, "overall_rating": 4.9, "academics_rating": 4.9, "placements_rating": 4.9, "infra_rating": 5.0, "campus_rating": 4.9, "title": "Stone-walled sanctuary in the tech capital", "pros": "Incredible weather, NSRCEL startup support, MBB & Big Tech recruiters.", "cons": "Batch size is slightly large.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "xlri-jamshedpur",
+    "name": "XLRI – Xavier School of Management",
+    "short_name": "XLRI Jamshedpur",
+    "city": "Jamshedpur",
+    "state": "Jharkhand",
+    "ownership": "Private",
+    "established_year": 1949,
+    "nirf_rank": 9,
+    "nirf_category": "Management",
+    "rating_avg": 4.8,
+    "review_count": 1,
+    "streams": ["Management"],
+    "exams_accepted": ["XAT", "GMAT"],
+    "total_fees_min": 2700000,
+    "total_fees_max": 3000000,
+    "avg_package_lpa": 29.8,
+    "highest_package_lpa": 75.0,
+    "website": "https://www.xlri.ac.in",
+    "brochure_url": "https://acad.xlri.ac.in",
+    "approvals": ["AICTE", "AACSB", "AMBA", "NBA"],
+    "campus_size": "50 Acres",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Oldest business school in India, renowned for HR & Business Management",
+      "Triple-crown level international accreditations (AACSB, AMBA)",
+      "Admissions solely via XAT (and GMAT for PGDM GM)"
+    ],
+    "overview": "XLRI Jamshedpur is India's oldest management institute, universally respected for its flagship HRM and Business Management programs and ethics-driven leadership culture.",
+    "courses": [
+      { "name": "PGDM (Business Management)", "degree": "PGDM", "stream": "Management", "duration": "2 Years", "total_fees": 2860000, "eligibility": "Bachelor's + XAT", "intake": 240, "exam_required": "XAT" },
+      { "name": "PGDM (Human Resource Management)", "degree": "PGDM", "stream": "Management", "duration": "2 Years", "total_fees": 2860000, "eligibility": "Bachelor's + XAT", "intake": 180, "exam_required": "XAT" }
+    ],
+    "cutoffs": [
+      { "exam_name": "XAT", "program": "PGDM BM", "category": "General (Male/Female)", "year": 2025, "closing_rank": "Shortlist", "percentile_or_score": "95–96+ %ile" },
+      { "exam_name": "XAT", "program": "PGDM HRM", "category": "General", "year": 2025, "closing_rank": "Shortlist", "percentile_or_score": "93–95+ %ile" }
+    ],
+    "scholarships": [
+      { "title": "XLRI Merit & Alumni Need Scholarships", "provider": "XLRI / Corporate Donors", "amount_summary": "₹2 Lakh to 50% tuition support", "eligibility": "Top academic merit & need criteria", "deadline": "November", "apply_url": "https://www.xlri.ac.in" }
+    ],
+    "reviews": [
+      { "author_name": "Ritika Chatterjee", "program": "PGDM HRM", "graduation_year": 2024, "overall_rating": 4.8, "academics_rating": 4.8, "placements_rating": 4.9, "infra_rating": 4.6, "campus_rating": 4.9, "title": "Unbeatable HR legacy and close-knit campus", "pros": "Iconic 'XL Mafia' alumni bond, top CHRO/HRBP and consulting roles.", "cons": "Jamshedpur air connectivity is limited.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "fms-delhi",
+    "name": "Faculty of Management Studies, University of Delhi",
+    "short_name": "FMS Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "ownership": "Government",
+    "established_year": 1954,
+    "nirf_rank": 15,
+    "nirf_category": "Management",
+    "rating_avg": 4.8,
+    "review_count": 1,
+    "streams": ["Management"],
+    "exams_accepted": ["CAT"],
+    "total_fees_min": 200000,
+    "total_fees_max": 240000,
+    "avg_package_lpa": 34.1,
+    "highest_package_lpa": 123.0,
+    "website": "https://fms.edu",
+    "brochure_url": "https://fms.edu/admissions",
+    "approvals": ["UGC", "University of Delhi"],
+    "campus_size": "DU North Campus",
+    "hostel_available": false,
+    "scholarship_available": true,
+    "highlights": [
+      "India's #1 ROI B-School (~₹2.2 Lakh total fee vs ₹34+ LPA avg package)",
+      "Located in Delhi University North Campus",
+      "High weightage to CAT VARC and Extempore/PI"
+    ],
+    "overview": "FMS Delhi is famous as the 'Red Building of Dreams', delivering Tier-1 IIM-level corporate placements at a fraction of typical MBA tuition costs.",
+    "courses": [
+      { "name": "MBA (Full-Time)", "degree": "MBA", "stream": "Management", "duration": "2 Years", "total_fees": 220000, "eligibility": "Bachelor's + CAT", "intake": 287, "exam_required": "CAT" }
+    ],
+    "cutoffs": [
+      { "exam_name": "CAT", "program": "MBA Full-Time", "category": "General", "year": 2025, "closing_rank": "Shortlist", "percentile_or_score": "99.3+ %ile (weighted)" }
+    ],
+    "scholarships": [
+      { "title": "Central Sector / DU Need-Based Grants", "provider": "Govt. / University of Delhi", "amount_summary": "Full/partial tuition fee support", "eligibility": "Low-income / reserved category criteria", "deadline": "September", "apply_url": "https://fms.edu" }
+    ],
+    "reviews": [
+      { "author_name": "Kabir Malhotra", "program": "MBA", "graduation_year": 2024, "overall_rating": 4.8, "academics_rating": 4.6, "placements_rating": 5.0, "infra_rating": 3.8, "campus_rating": 4.6, "title": "Unbelievable ROI and corporate access", "pros": "Graduate debt-free while getting top marketing, finance, and consulting offers.", "cons": "No dedicated residential campus; students rent nearby in Kamla Nagar.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "aiims-new-delhi",
+    "name": "All India Institute of Medical Sciences, New Delhi",
+    "short_name": "AIIMS New Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "ownership": "Government",
+    "established_year": 1956,
+    "nirf_rank": 1,
+    "nirf_category": "Medical",
+    "rating_avg": 4.9,
+    "review_count": 1,
+    "streams": ["Medical", "Science"],
+    "exams_accepted": ["NEET UG", "INI-CET", "AIIMS Nursing"],
+    "total_fees_min": 6000,
+    "total_fees_max": 25000,
+    "avg_package_lpa": 18.0,
+    "highest_package_lpa": 45.0,
+    "website": "https://www.aiims.edu",
+    "brochure_url": "https://www.aiimsexams.ac.in",
+    "approvals": ["Institute of National Importance", "NMC"],
+    "campus_size": "115 Acres (Ansari Nagar)",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Ranked #1 Medical College in India (NIRF)",
+      "Total MBBS fee under ₹10,000 for the entire 5.5-year program",
+      "Unmatched clinical patient load and medical research exposure"
+    ],
+    "overview": "AIIMS New Delhi is India's apex medical institution and teaching hospital, offering MBBS, MD/MS, B.Sc Nursing, and super-specialty training at nominal public fees.",
+    "courses": [
+      { "name": "MBBS", "degree": "MBBS", "stream": "Medical", "duration": "5.5 Years", "total_fees": 7000, "eligibility": "10+2 PCB + NEET UG", "intake": 132, "exam_required": "NEET UG" },
+      { "name": "B.Sc (Hons.) Nursing", "degree": "B.Sc Nursing", "stream": "Medical", "duration": "4 Years", "total_fees": 6500, "eligibility": "10+2 PCB + AIIMS Nursing Exam", "intake": 96, "exam_required": "AIIMS Nursing" }
+    ],
+    "cutoffs": [
+      { "exam_name": "NEET UG", "program": "MBBS", "category": "General", "year": 2025, "closing_rank": "47", "percentile_or_score": "AIR 1–47" },
+      { "exam_name": "NEET UG", "program": "MBBS", "category": "OBC", "year": 2025, "closing_rank": "186", "percentile_or_score": "AIR <= 186" }
+    ],
+    "scholarships": [
+      { "title": "AIIMS Stipend & ICMR STS Research Grant", "provider": "AIIMS / ICMR", "amount_summary": "₹30,000+ monthly internship stipend + research grants", "eligibility": "All MBBS interns & selected student researchers", "deadline": "Rolling", "apply_url": "https://www.aiims.edu" }
+    ],
+    "reviews": [
+      { "author_name": "Dr. Tanya Sharma", "program": "MBBS", "graduation_year": 2024, "overall_rating": 4.9, "academics_rating": 5.0, "placements_rating": 4.9, "infra_rating": 4.8, "campus_rating": 4.8, "title": "Dream institution for every medical aspirant", "pros": "Negligible fees, top clinical faculty, massive case diversity, Pulse fest.", "cons": "High workload during residency and clinical postings.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "cmc-vellore",
+    "name": "Christian Medical College Vellore",
+    "short_name": "CMC Vellore",
+    "city": "Vellore",
+    "state": "Tamil Nadu",
+    "ownership": "Private",
+    "established_year": 1900,
+    "nirf_rank": 3,
+    "nirf_category": "Medical",
+    "rating_avg": 4.8,
+    "review_count": 1,
+    "streams": ["Medical"],
+    "exams_accepted": ["NEET UG", "NEET PG"],
+    "total_fees_min": 250000,
+    "total_fees_max": 350000,
+    "avg_package_lpa": 14.0,
+    "highest_package_lpa": 32.0,
+    "website": "https://www.cmch-vellore.edu",
+    "brochure_url": "https://admissions.cmcvellore.ac.in",
+    "approvals": ["NMC", "INC", "The Tamil Nadu Dr. MGR Medical Univ"],
+    "campus_size": "200 Acres (Bagayam & Town)",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Top-3 Medical College in India with very subsidized private tuition",
+      "World-famous multi-specialty teaching hospital",
+      "Strong emphasis on community medicine and ethical practice"
+    ],
+    "overview": "CMC Vellore is a century-old medical college and hospital renowned for clinical excellence, compassionate healthcare training, and remarkably affordable fees for a private institution.",
+    "courses": [
+      { "name": "MBBS", "degree": "MBBS", "stream": "Medical", "duration": "5.5 Years", "total_fees": 290000, "eligibility": "10+2 PCB + NEET UG", "intake": 100, "exam_required": "NEET UG" },
+      { "name": "B.Sc Nursing", "degree": "B.Sc Nursing", "stream": "Medical", "duration": "4 Years", "total_fees": 140000, "eligibility": "10+2 PCB", "intake": 100, "exam_required": "NEET UG" }
+    ],
+    "cutoffs": [
+      { "exam_name": "NEET UG", "program": "MBBS (Open)", "category": "General", "year": 2025, "closing_rank": "1650", "percentile_or_score": "680+ Marks" }
+    ],
+    "scholarships": [
+      { "title": "CMC Student Financial Aid", "provider": "CMC Vellore", "amount_summary": "Partial to full tuition & mess support", "eligibility": "Demonstrated financial need", "deadline": "First Year Admission", "apply_url": "https://admissions.cmcvellore.ac.in" }
+    ],
+    "reviews": [
+      { "author_name": "Dr. Joel Thomas", "program": "MBBS", "graduation_year": 2024, "overall_rating": 4.8, "academics_rating": 4.9, "placements_rating": 4.7, "infra_rating": 4.8, "campus_rating": 4.8, "title": "Hands-on clinical exposure like nowhere else", "pros": "Very low fees for a private college, disciplined hospital training.", "cons": "Mandatory rural/mission service bond for sponsored seats.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "afmc-pune",
+    "name": "Armed Forces Medical College",
+    "short_name": "AFMC Pune",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "ownership": "Government",
+    "established_year": 1948,
+    "nirf_rank": 12,
+    "nirf_category": "Medical",
+    "rating_avg": 4.8,
+    "review_count": 1,
+    "streams": ["Medical"],
+    "exams_accepted": ["NEET UG", "NEET PG"],
+    "total_fees_min": 0,
+    "total_fees_max": 50000,
+    "avg_package_lpa": 16.0,
+    "highest_package_lpa": 30.0,
+    "website": "https://afmc.nic.in",
+    "brochure_url": "https://afmcdg1d.gov.in",
+    "approvals": ["NMC", "MUHS Nashik", "Ministry of Defence"],
+    "campus_size": "119 Acres (Wanowrie)",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Zero tuition fee + free hostel, books, and uniform allowance",
+      "Direct commissioning as Medical Officer in Indian Armed Forces",
+      "Selection via NEET UG + AFMC ToELR, PAT & Interview"
+    ],
+    "overview": "AFMC Pune trains future medical officers for the Indian Army, Navy, and Air Force, combining disciplined campus life with subsidized medical education.",
+    "courses": [
+      { "name": "MBBS", "degree": "MBBS", "stream": "Medical", "duration": "5.5 Years", "total_fees": 0, "eligibility": "10+2 PCB + NEET UG + ToELR & Medical Test", "intake": 150, "exam_required": "NEET UG" }
+    ],
+    "cutoffs": [
+      { "exam_name": "NEET UG", "program": "MBBS (Boys/Girls)", "category": "General", "year": 2025, "closing_rank": "8500", "percentile_or_score": "655+ Marks + ToELR" }
+    ],
+    "scholarships": [
+      { "title": "Ministry of Defence Full Sponsorship", "provider": "Govt. of India", "amount_summary": "100% tuition, accommodation, and kit covered", "eligibility": "All admitted AFMC MBBS cadets", "deadline": "Automatic on Admission", "apply_url": "https://afmc.nic.in" }
+    ],
+    "reviews": [
+      { "author_name": "Capt. Arjun Deshmukh", "program": "MBBS", "graduation_year": 2023, "overall_rating": 4.8, "academics_rating": 4.7, "placements_rating": 4.9, "infra_rating": 4.8, "campus_rating": 4.9, "title": "Pride of serving in uniform with top medical training", "pros": "Zero financial burden, sports culture, guaranteed career in Armed Forces.", "cons": "Service bond applies if opting out of military service.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "kmc-manipal",
+    "name": "Kasturba Medical College, Manipal",
+    "short_name": "KMC Manipal",
+    "city": "Manipal",
+    "state": "Karnataka",
+    "ownership": "Deemed",
+    "established_year": 1953,
+    "nirf_rank": 9,
+    "nirf_category": "Medical",
+    "rating_avg": 4.6,
+    "review_count": 1,
+    "streams": ["Medical"],
+    "exams_accepted": ["NEET UG", "NEET PG"],
+    "total_fees_min": 6500000,
+    "total_fees_max": 7100000,
+    "avg_package_lpa": 12.0,
+    "highest_package_lpa": 28.0,
+    "website": "https://manipal.edu/kmc-manipal.html",
+    "brochure_url": "https://manipal.edu/mu/admission.html",
+    "approvals": ["NMC", "NAAC A++", "MAHE"],
+    "campus_size": "600 Acres (University Town)",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Top-10 Medical College in India with USMLE/PLAB alumni network",
+      "Simulation labs, anatomy museum, and 2,000+ bed Kasturba Hospital",
+      "Merit scholarships for top NEET UG ranks"
+    ],
+    "overview": "KMC Manipal (part of MAHE) is one of India's most respected private medical colleges, recognized globally for clinical training and international medical licensing outcomes.",
+    "courses": [
+      { "name": "MBBS", "degree": "MBBS", "stream": "Medical", "duration": "5.5 Years", "total_fees": 7088500, "eligibility": "10+2 PCB + NEET UG (MCC Counselling)", "intake": 250, "exam_required": "NEET UG" }
+    ],
+    "cutoffs": [
+      { "exam_name": "NEET UG", "program": "MBBS (Deemed)", "category": "General", "year": 2025, "closing_rank": "42000", "percentile_or_score": "590+ Marks" }
+    ],
+    "scholarships": [
+      { "title": "Freeship & Kalam-Pai Scholarship", "provider": "MAHE Manipal", "amount_summary": "20% to 100% MBBS tuition waiver", "eligibility": "Top 100–5,000 NEET UG AIR ranks", "deadline": "MCC Counselling", "apply_url": "https://manipal.edu" }
+    ],
+    "reviews": [
+      { "author_name": "Dr. Rhea Pinto", "program": "MBBS", "graduation_year": 2024, "overall_rating": 4.6, "academics_rating": 4.7, "placements_rating": 4.5, "infra_rating": 4.8, "campus_rating": 4.7, "title": "Amazing university town and USMLE guidance", "pros": "Vibrant student town, world-class library, strong USMLE/PLAB prep culture.", "cons": "High private deemed tuition fee.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "nlsiu-bengaluru",
+    "name": "National Law School of India University",
+    "short_name": "NLSIU Bengaluru",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "ownership": "Government",
+    "established_year": 1987,
+    "nirf_rank": 1,
+    "nirf_category": "Law",
+    "rating_avg": 4.8,
+    "review_count": 1,
+    "streams": ["Law", "Public Policy"],
+    "exams_accepted": ["CLAT", "NLSAT"],
+    "total_fees_min": 1600000,
+    "total_fees_max": 2100000,
+    "avg_package_lpa": 18.0,
+    "highest_package_lpa": 28.0,
+    "website": "https://www.nls.ac.in",
+    "brochure_url": "https://www.nls.ac.in/admissions/",
+    "approvals": ["Bar Council of India", "UGC"],
+    "campus_size": "23 Acres (Nagarbhavi)",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Ranked #1 Law School in India (NIRF) since inception",
+      "Flagship 5-year BA LL.B (Hons.) & 3-year LL.B (Hons.) via NLSAT",
+      "Top corporate law firm, judiciary, and Rhodes Scholar outcomes"
+    ],
+    "overview": "NLSIU Bengaluru pioneered India's five-year integrated law degree and remains the top destination for corporate law, constitutional litigation, and public policy.",
+    "courses": [
+      { "name": "B.A., LL.B. (Hons.)", "degree": "BA LL.B", "stream": "Law", "duration": "5 Years", "total_fees": 2050000, "eligibility": "10+2 + CLAT", "intake": 300, "exam_required": "CLAT" },
+      { "name": "LL.B. (Hons.)", "degree": "LL.B", "stream": "Law", "duration": "3 Years", "total_fees": 1250000, "eligibility": "Bachelor's Degree + NLSAT", "intake": 120, "exam_required": "NLSAT" }
+    ],
+    "cutoffs": [
+      { "exam_name": "CLAT", "program": "B.A., LL.B. (Hons.)", "category": "General", "year": 2025, "closing_rank": "107", "percentile_or_score": "AIR 1–107" }
+    ],
+    "scholarships": [
+      { "title": "NLSIU Need-Based Financial Aid", "provider": "NLSIU / Law Firm Endowments", "amount_summary": "25% to 100% tuition & hostel waiver", "eligibility": "Annual family income & asset review", "deadline": "August", "apply_url": "https://www.nls.ac.in" }
+    ],
+    "reviews": [
+      { "author_name": "Aditi Menon", "program": "B.A., LL.B. (Hons.)", "graduation_year": 2024, "overall_rating": 4.8, "academics_rating": 4.9, "placements_rating": 4.9, "infra_rating": 4.5, "campus_rating": 4.7, "title": "The gold standard of Indian legal education", "pros": "Moot court culture, Tier-1 law firm placements (SAM, CAM, Trilegal), brilliant faculty.", "cons": "Trimester academic calendar is intense.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "nlu-delhi",
+    "name": "National Law University, Delhi",
+    "short_name": "NLU Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "ownership": "Government",
+    "established_year": 2008,
+    "nirf_rank": 2,
+    "nirf_category": "Law",
+    "rating_avg": 4.8,
+    "review_count": 1,
+    "streams": ["Law"],
+    "exams_accepted": ["AILET"],
+    "total_fees_min": 1450000,
+    "total_fees_max": 1750000,
+    "avg_package_lpa": 17.5,
+    "highest_package_lpa": 24.0,
+    "website": "https://nludelhi.ac.in",
+    "brochure_url": "https://nationallawuniversitydelhi.in",
+    "approvals": ["Bar Council of India", "UGC", "NAAC A"],
+    "campus_size": "12 Acres (Dwarka)",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Ranked #2 Law School in India (NIRF)",
+      "Separate entrance exam AILET (not part of CLAT)",
+      "Proximity to Supreme Court of India & Delhi High Court internships"
+    ],
+    "overview": "NLU Delhi is celebrated for litigation, corporate law, criminal justice research (Project 39A), and direct Supreme Court internship access.",
+    "courses": [
+      { "name": "B.A., LL.B. (Hons.)", "degree": "BA LL.B", "stream": "Law", "duration": "5 Years", "total_fees": 1680000, "eligibility": "10+2 + AILET", "intake": 120, "exam_required": "AILET" }
+    ],
+    "cutoffs": [
+      { "exam_name": "AILET", "program": "B.A., LL.B. (Hons.)", "category": "General", "year": 2025, "closing_rank": "75", "percentile_or_score": "AIR 1–75" }
+    ],
+    "scholarships": [
+      { "title": "NLU Delhi Merit-cum-Means Waiver", "provider": "NLU Delhi", "amount_summary": "50%–100% tuition remission", "eligibility": "Income ceiling & academic standing", "deadline": "September", "apply_url": "https://nludelhi.ac.in" }
+    ],
+    "reviews": [
+      { "author_name": "Devansh Bhatia", "program": "B.A., LL.B. (Hons.)", "graduation_year": 2024, "overall_rating": 4.8, "academics_rating": 4.8, "placements_rating": 4.8, "infra_rating": 4.8, "campus_rating": 4.7, "title": "Best campus infra among NLUs", "pros": "Air-conditioned hostels, Supreme Court proximity, strong research centers.", "cons": "Dwarka Sector 14 is a bit far from central Delhi.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "st-stephens-college-du",
+    "name": "St. Stephen's College, University of Delhi",
+    "short_name": "St. Stephen's DU",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "ownership": "Government",
+    "established_year": 1881,
+    "nirf_rank": 3,
+    "nirf_category": "Colleges",
+    "rating_avg": 4.7,
+    "review_count": 1,
+    "streams": ["Arts & Science", "Science", "Economics"],
+    "exams_accepted": ["CUET UG"],
+    "total_fees_min": 120000,
+    "total_fees_max": 160000,
+    "avg_package_lpa": 11.2,
+    "highest_package_lpa": 32.0,
+    "website": "https://www.ststephens.edu",
+    "brochure_url": "https://www.ststephens.edu/admissions/",
+    "approvals": ["UGC", "University of Delhi", "NAAC A+"],
+    "campus_size": "DU North Campus",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "Top-3 NIRF College in India for Arts, Economics & Sciences",
+      "Admissions via CUET UG scores",
+      "Exceptional UPSC, Consulting, and Ivy League admit track record"
+    ],
+    "overview": "Founded in 1881, St. Stephen's College is one of India's most prestigious liberal arts and sciences colleges under the University of Delhi.",
+    "courses": [
+      { "name": "B.A. (Hons.) Economics", "degree": "B.A. Hons", "stream": "Arts & Science", "duration": "3-4 Years", "total_fees": 135000, "eligibility": "10+2 + CUET UG", "intake": 50, "exam_required": "CUET UG" },
+      { "name": "B.Sc. (Hons.) Physics", "degree": "B.Sc Hons", "stream": "Science", "duration": "3-4 Years", "total_fees": 140000, "eligibility": "10+2 PCM + CUET UG", "intake": 50, "exam_required": "CUET UG" }
+    ],
+    "cutoffs": [
+      { "exam_name": "CUET UG", "program": "B.A. (Hons.) Economics", "category": "General", "year": 2025, "closing_rank": "CSAS", "percentile_or_score": "775+ / 800" }
+    ],
+    "scholarships": [
+      { "title": "St. Stephen's Financial Aid & Bursaries", "provider": "St. Stephen's College", "amount_summary": "Tuition & residence fee concessions", "eligibility": "Merit & financial need", "deadline": "September", "apply_url": "https://www.ststephens.edu" }
+    ],
+    "reviews": [
+      { "author_name": "Zoya Siddiqui", "program": "B.A. Hons Economics", "graduation_year": 2024, "overall_rating": 4.7, "academics_rating": 4.8, "placements_rating": 4.6, "infra_rating": 4.6, "campus_rating": 4.8, "title": "Iconic heritage and consulting placements", "pros": "Tutorial system, McKinsey/Bain/BCG hiring, North Campus life.", "cons": "Strict attendance and residence rules.", "verified": true }
+    ],
+    "questions": []
+  },
+  {
+    "slug": "banaras-hindu-university",
+    "name": "Banaras Hindu University (BHU)",
+    "short_name": "BHU Varanasi",
+    "city": "Varanasi",
+    "state": "Uttar Pradesh",
+    "ownership": "Government",
+    "established_year": 1916,
+    "nirf_rank": 5,
+    "nirf_category": "Universities",
+    "rating_avg": 4.6,
+    "review_count": 1,
+    "streams": ["Arts & Science", "Medical", "Law", "Management", "Science"],
+    "exams_accepted": ["CUET UG", "CUET PG", "NEET UG", "CAT"],
+    "total_fees_min": 15000,
+    "total_fees_max": 180000,
+    "avg_package_lpa": 8.5,
+    "highest_package_lpa": 38.0,
+    "website": "https://www.bhu.ac.in",
+    "brochure_url": "https://bhuonline.in",
+    "approvals": ["Institute of Eminence", "UGC", "NAAC A"],
+    "campus_size": "1,300 Acres",
+    "hostel_available": true,
+    "scholarship_available": true,
+    "highlights": [
+      "One of Asia's largest residential central universities (1,300 acres)",
+      "Ultra-affordable central university tuition across 140+ departments",
+      "Includes IMS-BHU (Medical), Faculty of Law, and Arts/Sciences"
+    ],
+    "overview": "Banaras Hindu University is an Institute of Eminence central university offering multidisciplinary programs across sciences, humanities, law, medicine, and management.",
+    "courses": [
+      { "name": "B.Sc. (Hons.) Mathematics / Physics", "degree": "B.Sc Hons", "stream": "Arts & Science", "duration": "3-4 Years", "total_fees": 18000, "eligibility": "10+2 + CUET UG", "intake": 570, "exam_required": "CUET UG" },
+      { "name": "B.A. LL.B. (Hons.)", "degree": "BA LL.B", "stream": "Law", "duration": "5 Years", "total_fees": 300000, "eligibility": "10+2 + CUET UG", "intake": 74, "exam_required": "CUET UG" },
+      { "name": "MBBS (IMS-BHU)", "degree": "MBBS", "stream": "Medical", "duration": "5.5 Years", "total_fees": 150000, "eligibility": "10+2 PCB + NEET UG", "intake": 100, "exam_required": "NEET UG" }
+    ],
+    "cutoffs": [
+      { "exam_name": "NEET UG", "program": "MBBS (IMS-BHU)", "category": "General", "year": 2025, "closing_rank": "1050", "percentile_or_score": "685+ Marks" },
+      { "exam_name": "CUET UG", "program": "B.A. LL.B. (Hons.)", "category": "General", "year": 2025, "closing_rank": "Merit", "percentile_or_score": "520+ / 650" }
+    ],
+    "scholarships": [
+      { "title": "BHU Merit & Central Sector Scholarships", "provider": "BHU / UGC", "amount_summary": "Full tuition waiver + ₹12,000–₹20,000/yr", "eligibility": "Merit & family income criteria", "deadline": "November", "apply_url": "https://www.bhu.ac.in" }
+    ],
+    "reviews": [
+      { "author_name": "Utkarsh Tiwari", "program": "B.A. LL.B. Hons", "graduation_year": 2024, "overall_rating": 4.6, "academics_rating": 4.5, "placements_rating": 4.2, "infra_rating": 4.5, "campus_rating": 4.9, "title": "Unmatched campus heritage and affordability", "pros": "Huge green campus, low hostel & tuition fees, great library (Sayaji Rao Gaekwad).", "cons": "Administrative processes can be slow.", "verified": true }
+    ],
+    "questions": []
+  }
+]

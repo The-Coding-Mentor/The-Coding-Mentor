@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admission Scholar — Coming Soon</title>
-  <meta name="description" content="Admission Scholar is launching soon. Intelligent university matching, curated scholarships, and step-by-step admissions guidance." />
+  <title>Admission Scholar — College Directory, Fees, Cutoffs &amp; Scholarships</title>
+  <meta name="description" content="Explore colleges across India with detailed courses, fee structures, entrance cutoffs, placements, scholarships, student reviews, Q&amp;A, side-by-side compare, and Common Application Form." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -26,9 +26,9 @@
   <div class="bg-glow bg-glow-top" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-bottom" aria-hidden="true"></div>
 
-  <div class="page-shell">
-    <header class="topbar">
-      <a href="#" class="brand" aria-label="Admission Scholar Home">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#directory" class="brand" aria-label="Admission Scholar Home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
@@ -38,11 +38,17 @@
         <span class="brand-name">Admission Scholar</span>
       </a>
 
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#directory">Colleges</a>
+        <a href="#predictor">Predictor</a>
+        <a href="#apply">Common Apply</a>
+      </nav>
+
       <div class="topbar-actions">
-        <div class="status-pill" role="status" aria-live="polite">
+        <button type="button" class="db-pill" id="openImportModalBtn" title="Configure Supabase or bulk import colleges">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>Launching Soon</span>
-        </div>
+          <span id="dataModeLabel">Starter DB</span>
+        </button>
 
         <button
           type="button"
@@ -61,106 +67,371 @@
           <span class="theme-toggle-text" id="themeToggleText">Light</span>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main class="hero">
-      <p class="eyebrow">Admissions &middot; Scholarships &middot; Mentorship</p>
-
+  <main class="container">
+    <!-- Hero & Search -->
+    <section class="hero-banner" aria-label="Search colleges">
+      <p class="eyebrow">Colleges &middot; Cutoffs &middot; Scholarships &middot; Reviews &amp; Q&amp;A</p>
       <h1 class="headline">
-        Your Path to the Right University, <em>Simplified.</em>
+        Discover &amp; Compare India's Top <em>Colleges.</em>
       </h1>
-
       <p class="subheadline">
-        We are crafting a smarter way for students to discover global universities,
-        unlock verified scholarships, and navigate every application milestone with confidence.
+        Explore verified fees, entrance cutoffs, placement packages, scholarships, and student reviews—or connect your Supabase database to scale to 10,000+ NIRF &amp; AISHE institutions.
       </p>
 
-      <section class="countdown" aria-label="Launch countdown">
-        <div class="countdown-card">
-          <span class="countdown-value" id="days">30</span>
-          <span class="countdown-label">Days</span>
-        </div>
-        <span class="countdown-sep" aria-hidden="true">:</span>
-        <div class="countdown-card">
-          <span class="countdown-value" id="hours">00</span>
-          <span class="countdown-label">Hours</span>
-        </div>
-        <span class="countdown-sep" aria-hidden="true">:</span>
-        <div class="countdown-card">
-          <span class="countdown-value" id="minutes">00</span>
-          <span class="countdown-label">Minutes</span>
-        </div>
-        <span class="countdown-sep" aria-hidden="true">:</span>
-        <div class="countdown-card">
-          <span class="countdown-value" id="seconds">00</span>
-          <span class="countdown-label">Seconds</span>
-        </div>
-      </section>
-
-      <section class="notify-section" aria-label="Early access signup">
-        <form class="notify-form" id="notifyForm" novalidate>
-          <label for="emailInput" class="sr-only">Email address</label>
+      <div class="search-bar-wrap">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <label for="searchInput" class="sr-only">Search colleges, cities, states, or exams</label>
           <input
-            type="email"
-            id="emailInput"
-            name="email"
-            placeholder="Enter your email for early access"
-            autocomplete="email"
-            required
+            type="search"
+            id="searchInput"
+            placeholder="Search by college name, city, state, or exam (e.g., IIT, Delhi, CAT, NEET)..."
+            autocomplete="off"
           />
-          <button type="submit" id="submitBtn">
-            <span>Notify Me</span>
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 10h12M11 5l5 5-5 5" />
-            </svg>
-          </button>
-        </form>
-        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
-      </section>
-
-      <section class="pillars" aria-label="Upcoming platform highlights">
-        <article class="pillar-card">
-          <div class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-          </div>
-          <h2>Curated Matching</h2>
-          <p>Personalized university shortlists built around your academic profile, budget, and career goals.</p>
-        </article>
-
-        <article class="pillar-card">
-          <div class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-            </svg>
-          </div>
-          <h2>Scholarship Radar</h2>
-          <p>Direct access to merit awards, fellowships, and need-based grants with verified deadlines.</p>
-        </article>
-
-        <article class="pillar-card">
-          <div class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 11l3 3L22 4" />
-              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-            </svg>
-          </div>
-          <h2>Guided Roadmaps</h2>
-          <p>Structured timelines for essays, recommendations, and admissions milestones in one workspace.</p>
-        </article>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <p>&copy; <span id="year">2026</span> Admission Scholar. All rights reserved.</p>
-      <div class="footer-links">
-        <a href="mailto:hello@scholaradmission.com">hello@scholaradmission.com</a>
+          <button type="button" class="btn-primary" id="searchBtn">Search</button>
+        </div>
       </div>
-    </footer>
+
+      <div class="stream-pills" id="streamPills" role="tablist" aria-label="Filter by stream">
+        <button type="button" class="stream-pill active" data-stream="All">All Streams</button>
+        <button type="button" class="stream-pill" data-stream="Engineering">Engineering</button>
+        <button type="button" class="stream-pill" data-stream="Management">Management</button>
+        <button type="button" class="stream-pill" data-stream="Medical">Medical</button>
+        <button type="button" class="stream-pill" data-stream="Law">Law</button>
+        <button type="button" class="stream-pill" data-stream="Arts & Science">Arts &amp; Science</button>
+        <button type="button" class="stream-pill" data-stream="Design">Design</button>
+      </div>
+    </section>
+
+    <!-- Directory Section -->
+    <section class="directory-section" id="directory" aria-label="College directory">
+      <aside class="filters-panel" aria-label="Directory filters">
+        <div class="filters-header">
+          <h2>Filters</h2>
+          <button type="button" class="btn-link" id="resetFiltersBtn">Reset all</button>
+        </div>
+
+        <div class="filter-group">
+          <label for="stateFilter">State / UT</label>
+          <select id="stateFilter">
+            <option value="">All States</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="ownershipFilter">Ownership</label>
+          <select id="ownershipFilter">
+            <option value="">All Types</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="examFilter">Entrance Exam</label>
+          <select id="examFilter">
+            <option value="">All Exams</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="maxFeeFilter">Max Program Fee</label>
+          <select id="maxFeeFilter">
+            <option value="0">Any Budget</option>
+            <option value="200000">Under &#8377;2 Lakh</option>
+            <option value="1000000">Under &#8377;10 Lakh</option>
+            <option value="2000000">Under &#8377;20 Lakh</option>
+            <option value="3000000">Under &#8377;30 Lakh</option>
+          </select>
+        </div>
+
+        <div class="db-callout">
+          <h3>Scale to 10,000+ Colleges</h3>
+          <p>Import NIRF or AISHE CSV/JSON files and connect your Supabase PostgreSQL project.</p>
+          <button type="button" class="btn-secondary btn-full" id="sidebarImportBtn">Open DB &amp; CSV Importer</button>
+        </div>
+      </aside>
+
+      <div class="results-area">
+        <div class="results-toolbar">
+          <p class="results-summary" id="resultsSummary">Loading colleges...</p>
+          <div class="sort-wrap">
+            <label for="sortSelect">Sort by</label>
+            <select id="sortSelect">
+              <option value="nirf_asc">NIRF Rank (Top First)</option>
+              <option value="package_desc">Highest Avg Package</option>
+              <option value="fees_asc">Lowest Fees</option>
+              <option value="rating_desc">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="college-grid" id="collegeGrid"></div>
+
+        <div class="pagination-bar" id="paginationBar" hidden>
+          <button type="button" class="btn-secondary" id="prevPageBtn">Previous</button>
+          <span class="page-indicator" id="pageIndicator">Page 1 of 1</span>
+          <button type="button" class="btn-secondary" id="nextPageBtn">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Predictor Section -->
+    <section class="panel-section" id="predictor" aria-label="College eligibility predictor">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Smart Shortlisting</p>
+          <h2>Exam &amp; Budget College Predictor</h2>
+          <p class="section-sub">Match your target entrance exam, budget, and preferred ownership to see eligible colleges and cutoff benchmarks.</p>
+        </div>
+      </div>
+
+      <form class="predictor-form" id="predictorForm">
+        <div class="form-field">
+          <label for="predictorExam">Entrance Exam</label>
+          <select id="predictorExam" required>
+            <option value="JEE Advanced">JEE Advanced</option>
+            <option value="JEE Main">JEE Main</option>
+            <option value="BITSAT">BITSAT</option>
+            <option value="CAT">CAT</option>
+            <option value="XAT">XAT</option>
+            <option value="NEET UG">NEET UG</option>
+            <option value="CLAT">CLAT</option>
+            <option value="AILET">AILET</option>
+            <option value="CUET UG">CUET UG</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="predictorBudget">Maximum Total Fee</label>
+          <select id="predictorBudget">
+            <option value="0">No Budget Limit</option>
+            <option value="300000">Up to &#8377;3 Lakh</option>
+            <option value="1000000">Up to &#8377;10 Lakh</option>
+            <option value="2000000">Up to &#8377;20 Lakh</option>
+            <option value="3000000">Up to &#8377;30 Lakh</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="predictorOwnership">Ownership Preference</label>
+          <select id="predictorOwnership">
+            <option value="">Any Ownership</option>
+            <option value="Government">Government Only</option>
+            <option value="Deemed">Deemed</option>
+            <option value="Private">Private</option>
+          </select>
+        </div>
+
+        <div class="form-field form-field-btn">
+          <button type="submit" class="btn-primary btn-full">Find Matches</button>
+        </div>
+      </form>
+
+      <div class="predictor-results" id="predictorResults"></div>
+    </section>
+
+    <!-- Common Application Form (CAF) Section -->
+    <section class="panel-section" id="apply" aria-label="Common Application Form">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Single-Window Application</p>
+          <h2>Common Application Form (CAF)</h2>
+          <p class="section-sub">Fill your profile once to apply or request admissions counselling across multiple shortlisted colleges.</p>
+        </div>
+      </div>
+
+      <div class="caf-layout">
+        <div class="caf-shortlist-box">
+          <h3>Selected Colleges (<span id="cafCount">0</span>)</h3>
+          <p class="muted-small">Click <strong>Apply</strong> on any college card above to add it here, or select below.</p>
+          <div class="caf-chips" id="cafChips"></div>
+          <div class="form-field" style="margin-top: 12px;">
+            <label for="cafAddCollegeSelect">Add a college to application</label>
+            <select id="cafAddCollegeSelect">
+              <option value="">Choose a college...</option>
+            </select>
+          </div>
+        </div>
+
+        <form class="caf-form" id="cafForm" novalidate>
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="cafName">Full Name</label>
+              <input type="text" id="cafName" placeholder="e.g. Ananya Sharma" required />
+            </div>
+            <div class="form-field">
+              <label for="cafEmail">Email Address</label>
+              <input type="email" id="cafEmail" placeholder="you@example.com" required />
+            </div>
+            <div class="form-field">
+              <label for="cafPhone">Phone / WhatsApp</label>
+              <input type="tel" id="cafPhone" placeholder="+91 98XXXXXXXX" required />
+            </div>
+            <div class="form-field">
+              <label for="cafStream">Target Stream</label>
+              <select id="cafStream" required>
+                <option value="Engineering">Engineering</option>
+                <option value="Management">Management</option>
+                <option value="Medical">Medical</option>
+                <option value="Law">Law</option>
+                <option value="Arts & Science">Arts &amp; Science</option>
+                <option value="Design">Design</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="cafExamScore">Entrance Exam &amp; Score / Rank</label>
+              <input type="text" id="cafExamScore" placeholder="e.g. JEE Main 98.6%ile / NEET 640" />
+            </div>
+            <div class="form-field">
+              <label for="cafCity">Preferred City</label>
+              <input type="text" id="cafCity" placeholder="e.g. Bengaluru, Delhi, Mumbai" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="cafNotes">Scholarship / Hostel / Counselling Notes</label>
+            <textarea id="cafNotes" rows="2" placeholder="Mention need-based aid, quota, or program preferences..."></textarea>
+          </div>
+
+          <div class="caf-submit-row">
+            <button type="submit" class="btn-primary">Submit Common Application</button>
+            <p class="form-message" id="cafMessage" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>&copy; <span id="year">2026</span> Admission Scholar. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#directory">Colleges</a>
+      <a href="#predictor">Predictor</a>
+      <a href="#apply">Common Apply</a>
+      <a href="mailto:hello@scholaradmission.com">hello@scholaradmission.com</a>
+    </div>
+  </footer>
+
+  <!-- Floating Compare Tray -->
+  <div class="compare-tray" id="compareTray" hidden>
+    <div class="compare-tray-inner">
+      <div class="compare-tray-items" id="compareTrayItems"></div>
+      <div class="compare-tray-actions">
+        <button type="button" class="btn-secondary" id="clearCompareBtn">Clear</button>
+        <button type="button" class="btn-primary" id="openCompareModalBtn">Compare Now</button>
+      </div>
+    </div>
   </div>
 
+  <!-- College Detail Modal -->
+  <div class="modal-backdrop" id="collegeModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalCollegeTitle">
+    <div class="modal-dialog modal-large">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 id="modalCollegeTitle">College Name</h2>
+          <p class="muted-small" id="modalCollegeLocation"></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="collegeModal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" id="detailTabs">
+        <button type="button" class="tab-btn active" data-tab="overview">Overview</button>
+        <button type="button" class="tab-btn" data-tab="courses">Courses &amp; Fees</button>
+        <button type="button" class="tab-btn" data-tab="cutoffs">Cutoffs</button>
+        <button type="button" class="tab-btn" data-tab="scholarships">Scholarships</button>
+        <button type="button" class="tab-btn" data-tab="reviews">Reviews</button>
+        <button type="button" class="tab-btn" data-tab="qa">Q&amp;A</button>
+      </div>
+
+      <div class="modal-body" id="modalCollegeBody"></div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Compare Modal -->
+  <div class="modal-backdrop" id="compareModal" hidden role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-dialog modal-large">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Side-by-Side Evaluation</p>
+          <h2 id="compareModalTitle">Compare Colleges</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="compareModal" aria-label="Close compare modal">&times;</button>
+      </div>
+      <div class="modal-body" id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Supabase & Bulk CSV/JSON Importer Modal -->
+  <div class="modal-backdrop" id="importModal" hidden role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Option B Backend &amp; Data Pipeline</p>
+          <h2 id="importModalTitle">Supabase DB &amp; CSV Importer</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="importModal" aria-label="Close importer modal">&times;</button>
+      </div>
+
+      <div class="modal-tabs" id="importTabs">
+        <button type="button" class="tab-btn active" data-import-tab="supabase">1. Connect Supabase</button>
+        <button type="button" class="tab-btn" data-import-tab="csv">2. Bulk CSV / JSON Import</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="importTabSupabase" class="import-pane active">
+          <p class="muted-small" style="margin-bottom: 14px;">
+            Run <code>supabase/schema.sql</code> in your Supabase SQL Editor first, then paste your Project URL and Anon Key below (or in <code>config.js</code>) to switch from the 20-college Starter Dataset to live PostgreSQL.
+          </p>
+          <form id="supabaseConfigForm" class="stacked-form">
+            <div class="form-field">
+              <label for="supabaseUrlInput">Supabase Project URL</label>
+              <input type="url" id="supabaseUrlInput" placeholder="https://your-project-id.supabase.co" />
+            </div>
+            <div class="form-field">
+              <label for="supabaseKeyInput">Supabase Anon Public Key</label>
+              <input type="text" id="supabaseKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn-primary">Save &amp; Connect</button>
+              <button type="button" class="btn-secondary" id="resetSupabaseBtn">Use Starter Dataset</button>
+            </div>
+            <p class="form-message" id="supabaseConfigMsg" role="status"></p>
+          </form>
+        </div>
+
+        <div id="importTabCsv" class="import-pane" hidden>
+          <p class="muted-small" style="margin-bottom: 12px;">
+            Upload a NIRF, AISHE, or custom <code>.csv</code> / <code>.json</code> file of colleges. In Starter Mode, rows save to browser storage for testing; when Supabase is connected, rows bulk-upsert in batches of 200.
+          </p>
+          <div class="btn-row" style="margin-bottom: 14px;">
+            <button type="button" class="btn-secondary" id="downloadSampleCsvBtn">Download Sample CSV Template</button>
+          </div>
+          <form id="csvImportForm" class="stacked-form">
+            <div class="form-field">
+              <label for="importFileInput">Select CSV or JSON File</label>
+              <input type="file" id="importFileInput" accept=".csv,.json" required />
+            </div>
+            <div class="form-field">
+              <label for="importAuthTokenInput">Supabase Admin JWT / Service Token (only needed when pushing to Supabase)</label>
+              <input type="password" id="importAuthTokenInput" placeholder="Optional for Starter Mode; required for Supabase RLS writes" />
+            </div>
+            <div id="importPreviewBox" class="import-preview" hidden></div>
+            <button type="submit" class="btn-primary" id="runImportBtn">Import Colleges</button>
+            <p class="form-message" id="importResultMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="services/dataService.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
