@@ -1,4 +1,4 @@
--- Admission Scholar Starter Seed (generated from data/colleges-starter.json)
+-- Admission Scholar Starter Seed (UTF-8, generated from data/colleges-starter.json)
 -- Idempotent: safe to re-run without duplicating rows.
 BEGIN;
 DO $$ DECLARE v_cid uuid; BEGIN
@@ -12,12 +12,12 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.courses (college_id, name, degree, stream, duration, total_fees, eligibility, intake, exam_required) VALUES (v_cid, 'MBA (SJMSOM)', 'MBA', 'Management', '2 Years', 1450000, 'Bachelor''s Degree + CAT', 152, 'CAT');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.cutoffs WHERE college_id = v_cid) THEN
-    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'JEE Advanced', 'B.Tech CSE', 'General', 2025, '68', 'AIR 1â€“68');
-    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'JEE Advanced', 'B.Tech Electrical', 'General', 2025, '496', 'AIR 1â€“496');
+    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'JEE Advanced', 'B.Tech CSE', 'General', 2025, '68', 'AIR 1–68');
+    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'JEE Advanced', 'B.Tech Electrical', 'General', 2025, '496', 'AIR 1–496');
     INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'CAT', 'MBA (SJMSOM)', 'General', 2025, 'Shortlist', '98.5+ %ile');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'Merit-cum-Means (MCM) Scholarship', 'IIT Bombay / MoE', 'Full tuition waiver + â‚¹1,000/month stipend', 'Annual family income below â‚¹5 Lakh & SPI >= 6.0', 'October', 'https://www.iitb.ac.in');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'Merit-cum-Means (MCM) Scholarship', 'IIT Bombay / MoE', 'Full tuition waiver + ₹1,000/month stipend', 'Annual family income below ₹5 Lakh & SPI >= 6.0', 'October', 'https://www.iitb.ac.in');
     INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'Central Sector Top Class Scholarship', 'Govt. of India', 'Full tuition + living & books allowance', 'SC/ST students meeting income ceiling', 'November', 'https://scholarships.gov.in');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
@@ -25,7 +25,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Sneha Nair', 'MBA SJMSOM', 2025, 4.7, 4.7, 4.8, 4.6, 4.8, 'High ROI tech-management MBA', 'Small batch size ensures personal faculty attention and strong consulting/product roles.', 'Limited off-campus nightlife near Powai.', true);
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.questions WHERE college_id = v_cid) THEN
-    INSERT INTO public.questions (college_id, author_name, question, answer, answered_by) VALUES (v_cid, 'Rohan S.', 'Does IIT Bombay provide 100% tuition fee waiver for low-income families?', 'Yes. Under Government of India IIT fee remission norms, students with annual family income below â‚¹1 Lakh receive a 100% tuition fee waiver, and â‚¹1â€“5 Lakh receive a two-thirds waiver.', 'Admission Scholar Counselor');
+    INSERT INTO public.questions (college_id, author_name, question, answer, answered_by) VALUES (v_cid, 'Rohan S.', 'Does IIT Bombay provide 100% tuition fee waiver for low-income families?', 'Yes. Under Government of India IIT fee remission norms, students with annual family income below ₹1 Lakh receive a 100% tuition fee waiver, and ₹1–5 Lakh receive a two-thirds waiver.', 'Admission Scholar Counselor');
   END IF;
 END $$;
 DO $$ DECLARE v_cid uuid; BEGIN
@@ -39,11 +39,11 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.courses (college_id, name, degree, stream, duration, total_fees, eligibility, intake, exam_required) VALUES (v_cid, 'MBA (DMS IIT Delhi)', 'MBA', 'Management', '2 Years', 1120000, 'Graduation + CAT', 115, 'CAT');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.cutoffs WHERE college_id = v_cid) THEN
-    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'JEE Advanced', 'B.Tech CSE', 'General', 2025, '116', 'AIR 1â€“116');
+    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'JEE Advanced', 'B.Tech CSE', 'General', 2025, '116', 'AIR 1–116');
     INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'CAT', 'MBA (DMS)', 'General', 2025, 'Shortlist', '98+ %ile');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'IIT Delhi Merit-cum-Means & Donor Awards', 'IIT Delhi Endowment', 'Tuition remission + â‚¹1,000â€“â‚¹2,500/month', 'Income & academic merit based', 'September', 'https://home.iitd.ac.in');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'IIT Delhi Merit-cum-Means & Donor Awards', 'IIT Delhi Endowment', 'Tuition remission + ₹1,000–₹2,500/month', 'Income & academic merit based', 'September', 'https://home.iitd.ac.in');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Kunal Verma', 'B.Tech Mathematics & Computing', 2025, 4.8, 4.9, 4.9, 4.6, 4.8, 'Incredible location and quant/tech placements', 'Hauz Khas accessibility, stellar math/CS curriculum, high quant and software offers.', 'Some older hostels are tight on space.', true);
@@ -63,11 +63,11 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.courses (college_id, name, degree, stream, duration, total_fees, eligibility, intake, exam_required) VALUES (v_cid, 'MBA (DoMS IIT Madras)', 'MBA', 'Management', '2 Years', 960000, 'Bachelor''s + CAT', 75, 'CAT');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.cutoffs WHERE college_id = v_cid) THEN
-    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'JEE Advanced', 'B.Tech CSE', 'General', 2025, '159', 'AIR 1â€“159');
-    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'JEE Advanced', 'B.Tech Mechanical', 'General', 2025, '2450', 'AIR 1â€“2450');
+    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'JEE Advanced', 'B.Tech CSE', 'General', 2025, '159', 'AIR 1–159');
+    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'JEE Advanced', 'B.Tech Mechanical', 'General', 2025, '2450', 'AIR 1–2450');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'Institute Merit-cum-Means & Inspire Scholarships', 'IIT Madras / DST', '67%â€“100% tuition remission + â‚¹1,000/month', 'Family income criteria & academic standing', 'October', 'https://www.iitm.ac.in');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'Institute Merit-cum-Means & Inspire Scholarships', 'IIT Madras / DST', '67%–100% tuition remission + ₹1,000/month', 'Family income criteria & academic standing', 'October', 'https://www.iitm.ac.in');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Pranav Subramanian', 'B.Tech Mechanical', 2024, 4.9, 4.9, 4.8, 4.9, 5.0, 'Best research park and serene campus life', 'Calm forested campus, Hyperloop/Formula student teams, flexible interdisciplinary electives.', 'Chennai summers are humid.', true);
@@ -90,7 +90,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'JEE Main', 'B.Tech ECE (Other State)', 'General', 2025, '3800', '99.7+ %ile');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'NIT Tuition Fee Waiver (EWS/OBC/SC/ST)', 'Ministry of Education', '67%â€“100% tuition waiver based on family income', 'Family income < â‚¹5 Lakh (full waiver < â‚¹1 Lakh)', 'October', 'https://scholarships.gov.in');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'NIT Tuition Fee Waiver (EWS/OBC/SC/ST)', 'Ministry of Education', '67%–100% tuition waiver based on family income', 'Family income < ₹5 Lakh (full waiver < ₹1 Lakh)', 'October', 'https://scholarships.gov.in');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Siddharth Rao', 'B.Tech ECE', 2024, 4.6, 4.5, 4.8, 4.4, 4.7, 'Best ROI among JEE Main colleges', 'Festember & Pragyan fests, excellent semiconductor and SDE placements.', 'Campus is slightly outside the main city.', true);
@@ -98,7 +98,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
 END $$;
 DO $$ DECLARE v_cid uuid; BEGIN
   INSERT INTO public.colleges (slug, name, short_name, city, state, ownership, established_year, nirf_rank, nirf_category, rating_avg, review_count, streams, exams_accepted, total_fees_min, total_fees_max, avg_package_lpa, highest_package_lpa, website, brochure_url, approvals, highlights, overview, campus_size, hostel_available, scholarship_available, featured)
-  VALUES ('bits-pilani', 'Birla Institute of Technology and Science, Pilani', 'BITS Pilani', 'Pilani', 'Rajasthan', 'Deemed', 1964, 20, 'Engineering', 4.7, 1, ARRAY['Engineering', 'Management', 'Pharmacy', 'Science']::text[], ARRAY['BITSAT', 'GATE', 'CAT']::text[], 2100000, 2650000, 20.4, 60.75, 'https://www.bits-pilani.ac.in', 'https://www.bitsadmission.com', ARRAY['Institute of Eminence', 'UGC', 'NAAC A']::text[], ARRAY['Zero reservation policy â€” purely merit-based BITSAT admission', '0% mandatory attendance & Practice School industry internships', 'Dual-degree M.Sc + B.E. pathway after 1st year CGPA']::text[], 'BITS Pilani is an Institute of Eminence famous for its flexible curriculum, Practice School corporate internships, startup founders, and merit-only BITSAT admissions.', '328 Acres', true, true, true)
+  VALUES ('bits-pilani', 'Birla Institute of Technology and Science, Pilani', 'BITS Pilani', 'Pilani', 'Rajasthan', 'Deemed', 1964, 20, 'Engineering', 4.7, 1, ARRAY['Engineering', 'Management', 'Pharmacy', 'Science']::text[], ARRAY['BITSAT', 'GATE', 'CAT']::text[], 2100000, 2650000, 20.4, 60.75, 'https://www.bits-pilani.ac.in', 'https://www.bitsadmission.com', ARRAY['Institute of Eminence', 'UGC', 'NAAC A']::text[], ARRAY['Zero reservation policy — purely merit-based BITSAT admission', '0% mandatory attendance & Practice School industry internships', 'Dual-degree M.Sc + B.E. pathway after 1st year CGPA']::text[], 'BITS Pilani is an Institute of Eminence famous for its flexible curriculum, Practice School corporate internships, startup founders, and merit-only BITSAT admissions.', '328 Acres', true, true, true)
   ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, short_name = EXCLUDED.short_name, city = EXCLUDED.city, state = EXCLUDED.state, ownership = EXCLUDED.ownership, established_year = EXCLUDED.established_year, nirf_rank = EXCLUDED.nirf_rank, nirf_category = EXCLUDED.nirf_category, streams = EXCLUDED.streams, exams_accepted = EXCLUDED.exams_accepted, total_fees_min = EXCLUDED.total_fees_min, total_fees_max = EXCLUDED.total_fees_max, avg_package_lpa = EXCLUDED.avg_package_lpa, highest_package_lpa = EXCLUDED.highest_package_lpa, website = EXCLUDED.website, brochure_url = EXCLUDED.brochure_url, approvals = EXCLUDED.approvals, highlights = EXCLUDED.highlights, overview = EXCLUDED.overview, campus_size = EXCLUDED.campus_size, hostel_available = EXCLUDED.hostel_available, scholarship_available = EXCLUDED.scholarship_available, updated_at = now()
   RETURNING id INTO v_cid;
   IF NOT EXISTS (SELECT 1 FROM public.courses WHERE college_id = v_cid) THEN
@@ -110,7 +110,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'BITSAT', 'B.E. ECE', 'General (Merit)', 2025, '287 / 390', '287+ Marks');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'BITS Merit & Merit-cum-Need (MCN) Scholarship', 'BITS Pilani', '15% to 100% tuition fee waiver', 'Top CGPA holders (Merit) or family income <= â‚¹15 Lakh (MCN)', 'Every Semester', 'https://www.bits-pilani.ac.in');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'BITS Merit & Merit-cum-Need (MCN) Scholarship', 'BITS Pilani', '15% to 100% tuition fee waiver', 'Top CGPA holders (Merit) or family income <= ₹15 Lakh (MCN)', 'Every Semester', 'https://www.bits-pilani.ac.in');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Ishaan Agarwal', 'B.E. CSE', 2024, 4.7, 4.7, 4.9, 4.5, 4.8, 'Flexibility and alumni mafia are real', 'Zero attendance rule gives freedom to build projects/startups; 6-month PS-2 internship often converts to PPO.', 'High tuition fees compared to IITs/NITs.', true);
@@ -148,7 +148,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'VITEEE', 'B.Tech CSE (Category 1)', 'General', 2025, '950', 'Rank < 1,000');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'GV School Development Programme (GVSDP)', 'VIT Vellore', '25% to 100% tuition waiver for top VITEEE ranks', 'VITEEE Rank 1â€“1,000 & State Board Toppers', 'Counselling Round', 'https://vit.ac.in');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'GV School Development Programme (GVSDP)', 'VIT Vellore', '25% to 100% tuition waiver for top VITEEE ranks', 'VITEEE Rank 1–1,000 & State Board Toppers', 'Counselling Round', 'https://vit.ac.in');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Raghav Joshi', 'B.Tech CSE', 2024, 4.2, 4.2, 4.3, 4.5, 4.1, 'Great infrastructure if you stay in top 15% of batch', 'Clean campus, FFCS flexibility, huge variety of tech clubs.', 'Large batch size increases placement competition; strict hostel curfew.', true);
@@ -168,7 +168,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'JEE Main', 'B.Tech COE (Outside Delhi)', 'General', 2025, '4800', '99.7+ %ile');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'Delhi Govt Merit-cum-Means (e-District)', 'Govt. of NCT Delhi', '25%â€“100% tuition fee reimbursement', 'Delhi residents with ration card / income < â‚¹6 Lakh', 'December', 'https://edistrict.delhigovt.nic.in');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'Delhi Govt Merit-cum-Means (e-District)', 'Govt. of NCT Delhi', '25%–100% tuition fee reimbursement', 'Delhi residents with ration card / income < ₹6 Lakh', 'December', 'https://edistrict.delhigovt.nic.in');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Harsh Vardhan', 'B.Tech Software Engineering', 2024, 4.5, 4.2, 4.7, 4.4, 4.7, 'Chill academics and strong placements', 'Easy-going attendance gives time for DSA/internships; top product companies visit.', 'Hostel seats are tough to get for Delhi residents.', true);
@@ -187,7 +187,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'CAT', 'MBA (PGP)', 'General', 2025, 'Shortlist', '99.5+ %ile (Academic diversity weighted)');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'IIMA Special Need-Based Scholarship (SNBS)', 'IIM Ahmedabad', 'Up to 100% tuition fee waiver', 'Gross annual family income < â‚¹15 Lakh', 'Term 1', 'https://www.iima.ac.in');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'IIMA Special Need-Based Scholarship (SNBS)', 'IIM Ahmedabad', 'Up to 100% tuition fee waiver', 'Gross annual family income < ₹15 Lakh', 'Term 1', 'https://www.iima.ac.in');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Neha Kapoor', 'MBA PGP', 2024, 4.9, 5.0, 5.0, 4.8, 4.9, 'Transformative case-method rigor', 'Unrivaled consulting & finance placements, diverse peer cohort, red-brick heritage campus.', 'Very tight academic schedule in Term 1.', true);
@@ -206,7 +206,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'CAT', 'MBA (PGP)', 'General', 2025, 'Shortlist', '99.2+ %ile');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'IIMB Financial Aid & Aditya Birla Scholarship', 'IIMB / Corporate Partners', '20%â€“100% tuition aid / â‚¹1.75L+ award', 'Family income < â‚¹8 Lakh or top merit rank', 'August', 'https://www.iimb.ac.in');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'IIMB Financial Aid & Aditya Birla Scholarship', 'IIMB / Corporate Partners', '20%–100% tuition aid / ₹1.75L+ award', 'Family income < ₹8 Lakh or top merit rank', 'August', 'https://www.iimb.ac.in');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Vikramaditya Sen', 'MBA PGP', 2024, 4.9, 4.9, 4.9, 5.0, 4.9, 'Stone-walled sanctuary in the tech capital', 'Incredible weather, NSRCEL startup support, MBB & Big Tech recruiters.', 'Batch size is slightly large.', true);
@@ -214,7 +214,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
 END $$;
 DO $$ DECLARE v_cid uuid; BEGIN
   INSERT INTO public.colleges (slug, name, short_name, city, state, ownership, established_year, nirf_rank, nirf_category, rating_avg, review_count, streams, exams_accepted, total_fees_min, total_fees_max, avg_package_lpa, highest_package_lpa, website, brochure_url, approvals, highlights, overview, campus_size, hostel_available, scholarship_available, featured)
-  VALUES ('xlri-jamshedpur', 'XLRI â€“ Xavier School of Management', 'XLRI Jamshedpur', 'Jamshedpur', 'Jharkhand', 'Private', 1949, 9, 'Management', 4.8, 1, ARRAY['Management']::text[], ARRAY['XAT', 'GMAT']::text[], 2700000, 3000000, 29.8, 75.0, 'https://www.xlri.ac.in', 'https://acad.xlri.ac.in', ARRAY['AICTE', 'AACSB', 'AMBA', 'NBA']::text[], ARRAY['Oldest business school in India, renowned for HR & Business Management', 'Triple-crown level international accreditations (AACSB, AMBA)', 'Admissions solely via XAT (and GMAT for PGDM GM)']::text[], 'XLRI Jamshedpur is India''s oldest management institute, universally respected for its flagship HRM and Business Management programs and ethics-driven leadership culture.', '50 Acres', true, true, true)
+  VALUES ('xlri-jamshedpur', 'XLRI – Xavier School of Management', 'XLRI Jamshedpur', 'Jamshedpur', 'Jharkhand', 'Private', 1949, 9, 'Management', 4.8, 1, ARRAY['Management']::text[], ARRAY['XAT', 'GMAT']::text[], 2700000, 3000000, 29.8, 75.0, 'https://www.xlri.ac.in', 'https://acad.xlri.ac.in', ARRAY['AICTE', 'AACSB', 'AMBA', 'NBA']::text[], ARRAY['Oldest business school in India, renowned for HR & Business Management', 'Triple-crown level international accreditations (AACSB, AMBA)', 'Admissions solely via XAT (and GMAT for PGDM GM)']::text[], 'XLRI Jamshedpur is India''s oldest management institute, universally respected for its flagship HRM and Business Management programs and ethics-driven leadership culture.', '50 Acres', true, true, true)
   ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, short_name = EXCLUDED.short_name, city = EXCLUDED.city, state = EXCLUDED.state, ownership = EXCLUDED.ownership, established_year = EXCLUDED.established_year, nirf_rank = EXCLUDED.nirf_rank, nirf_category = EXCLUDED.nirf_category, streams = EXCLUDED.streams, exams_accepted = EXCLUDED.exams_accepted, total_fees_min = EXCLUDED.total_fees_min, total_fees_max = EXCLUDED.total_fees_max, avg_package_lpa = EXCLUDED.avg_package_lpa, highest_package_lpa = EXCLUDED.highest_package_lpa, website = EXCLUDED.website, brochure_url = EXCLUDED.brochure_url, approvals = EXCLUDED.approvals, highlights = EXCLUDED.highlights, overview = EXCLUDED.overview, campus_size = EXCLUDED.campus_size, hostel_available = EXCLUDED.hostel_available, scholarship_available = EXCLUDED.scholarship_available, updated_at = now()
   RETURNING id INTO v_cid;
   IF NOT EXISTS (SELECT 1 FROM public.courses WHERE college_id = v_cid) THEN
@@ -222,11 +222,11 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.courses (college_id, name, degree, stream, duration, total_fees, eligibility, intake, exam_required) VALUES (v_cid, 'PGDM (Human Resource Management)', 'PGDM', 'Management', '2 Years', 2860000, 'Bachelor''s + XAT', 180, 'XAT');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.cutoffs WHERE college_id = v_cid) THEN
-    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'XAT', 'PGDM BM', 'General (Male/Female)', 2025, 'Shortlist', '95â€“96+ %ile');
-    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'XAT', 'PGDM HRM', 'General', 2025, 'Shortlist', '93â€“95+ %ile');
+    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'XAT', 'PGDM BM', 'General (Male/Female)', 2025, 'Shortlist', '95–96+ %ile');
+    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'XAT', 'PGDM HRM', 'General', 2025, 'Shortlist', '93–95+ %ile');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'XLRI Merit & Alumni Need Scholarships', 'XLRI / Corporate Donors', 'â‚¹2 Lakh to 50% tuition support', 'Top academic merit & need criteria', 'November', 'https://www.xlri.ac.in');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'XLRI Merit & Alumni Need Scholarships', 'XLRI / Corporate Donors', '₹2 Lakh to 50% tuition support', 'Top academic merit & need criteria', 'November', 'https://www.xlri.ac.in');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Ritika Chatterjee', 'PGDM HRM', 2024, 4.8, 4.8, 4.9, 4.6, 4.9, 'Unbeatable HR legacy and close-knit campus', 'Iconic ''XL Mafia'' alumni bond, top CHRO/HRBP and consulting roles.', 'Jamshedpur air connectivity is limited.', true);
@@ -234,7 +234,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
 END $$;
 DO $$ DECLARE v_cid uuid; BEGIN
   INSERT INTO public.colleges (slug, name, short_name, city, state, ownership, established_year, nirf_rank, nirf_category, rating_avg, review_count, streams, exams_accepted, total_fees_min, total_fees_max, avg_package_lpa, highest_package_lpa, website, brochure_url, approvals, highlights, overview, campus_size, hostel_available, scholarship_available, featured)
-  VALUES ('fms-delhi', 'Faculty of Management Studies, University of Delhi', 'FMS Delhi', 'New Delhi', 'Delhi', 'Government', 1954, 15, 'Management', 4.8, 1, ARRAY['Management']::text[], ARRAY['CAT']::text[], 200000, 240000, 34.1, 123.0, 'https://fms.edu', 'https://fms.edu/admissions', ARRAY['UGC', 'University of Delhi']::text[], ARRAY['India''s #1 ROI B-School (~â‚¹2.2 Lakh total fee vs â‚¹34+ LPA avg package)', 'Located in Delhi University North Campus', 'High weightage to CAT VARC and Extempore/PI']::text[], 'FMS Delhi is famous as the ''Red Building of Dreams'', delivering Tier-1 IIM-level corporate placements at a fraction of typical MBA tuition costs.', 'DU North Campus', false, true, true)
+  VALUES ('fms-delhi', 'Faculty of Management Studies, University of Delhi', 'FMS Delhi', 'New Delhi', 'Delhi', 'Government', 1954, 15, 'Management', 4.8, 1, ARRAY['Management']::text[], ARRAY['CAT']::text[], 200000, 240000, 34.1, 123.0, 'https://fms.edu', 'https://fms.edu/admissions', ARRAY['UGC', 'University of Delhi']::text[], ARRAY['India''s #1 ROI B-School (~₹2.2 Lakh total fee vs ₹34+ LPA avg package)', 'Located in Delhi University North Campus', 'High weightage to CAT VARC and Extempore/PI']::text[], 'FMS Delhi is famous as the ''Red Building of Dreams'', delivering Tier-1 IIM-level corporate placements at a fraction of typical MBA tuition costs.', 'DU North Campus', false, true, true)
   ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, short_name = EXCLUDED.short_name, city = EXCLUDED.city, state = EXCLUDED.state, ownership = EXCLUDED.ownership, established_year = EXCLUDED.established_year, nirf_rank = EXCLUDED.nirf_rank, nirf_category = EXCLUDED.nirf_category, streams = EXCLUDED.streams, exams_accepted = EXCLUDED.exams_accepted, total_fees_min = EXCLUDED.total_fees_min, total_fees_max = EXCLUDED.total_fees_max, avg_package_lpa = EXCLUDED.avg_package_lpa, highest_package_lpa = EXCLUDED.highest_package_lpa, website = EXCLUDED.website, brochure_url = EXCLUDED.brochure_url, approvals = EXCLUDED.approvals, highlights = EXCLUDED.highlights, overview = EXCLUDED.overview, campus_size = EXCLUDED.campus_size, hostel_available = EXCLUDED.hostel_available, scholarship_available = EXCLUDED.scholarship_available, updated_at = now()
   RETURNING id INTO v_cid;
   IF NOT EXISTS (SELECT 1 FROM public.courses WHERE college_id = v_cid) THEN
@@ -252,7 +252,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
 END $$;
 DO $$ DECLARE v_cid uuid; BEGIN
   INSERT INTO public.colleges (slug, name, short_name, city, state, ownership, established_year, nirf_rank, nirf_category, rating_avg, review_count, streams, exams_accepted, total_fees_min, total_fees_max, avg_package_lpa, highest_package_lpa, website, brochure_url, approvals, highlights, overview, campus_size, hostel_available, scholarship_available, featured)
-  VALUES ('aiims-new-delhi', 'All India Institute of Medical Sciences, New Delhi', 'AIIMS New Delhi', 'New Delhi', 'Delhi', 'Government', 1956, 1, 'Medical', 4.9, 1, ARRAY['Medical', 'Science']::text[], ARRAY['NEET UG', 'INI-CET', 'AIIMS Nursing']::text[], 6000, 25000, 18.0, 45.0, 'https://www.aiims.edu', 'https://www.aiimsexams.ac.in', ARRAY['Institute of National Importance', 'NMC']::text[], ARRAY['Ranked #1 Medical College in India (NIRF)', 'Total MBBS fee under â‚¹10,000 for the entire 5.5-year program', 'Unmatched clinical patient load and medical research exposure']::text[], 'AIIMS New Delhi is India''s apex medical institution and teaching hospital, offering MBBS, MD/MS, B.Sc Nursing, and super-specialty training at nominal public fees.', '115 Acres (Ansari Nagar)', true, true, true)
+  VALUES ('aiims-new-delhi', 'All India Institute of Medical Sciences, New Delhi', 'AIIMS New Delhi', 'New Delhi', 'Delhi', 'Government', 1956, 1, 'Medical', 4.9, 1, ARRAY['Medical', 'Science']::text[], ARRAY['NEET UG', 'INI-CET', 'AIIMS Nursing']::text[], 6000, 25000, 18.0, 45.0, 'https://www.aiims.edu', 'https://www.aiimsexams.ac.in', ARRAY['Institute of National Importance', 'NMC']::text[], ARRAY['Ranked #1 Medical College in India (NIRF)', 'Total MBBS fee under ₹10,000 for the entire 5.5-year program', 'Unmatched clinical patient load and medical research exposure']::text[], 'AIIMS New Delhi is India''s apex medical institution and teaching hospital, offering MBBS, MD/MS, B.Sc Nursing, and super-specialty training at nominal public fees.', '115 Acres (Ansari Nagar)', true, true, true)
   ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, short_name = EXCLUDED.short_name, city = EXCLUDED.city, state = EXCLUDED.state, ownership = EXCLUDED.ownership, established_year = EXCLUDED.established_year, nirf_rank = EXCLUDED.nirf_rank, nirf_category = EXCLUDED.nirf_category, streams = EXCLUDED.streams, exams_accepted = EXCLUDED.exams_accepted, total_fees_min = EXCLUDED.total_fees_min, total_fees_max = EXCLUDED.total_fees_max, avg_package_lpa = EXCLUDED.avg_package_lpa, highest_package_lpa = EXCLUDED.highest_package_lpa, website = EXCLUDED.website, brochure_url = EXCLUDED.brochure_url, approvals = EXCLUDED.approvals, highlights = EXCLUDED.highlights, overview = EXCLUDED.overview, campus_size = EXCLUDED.campus_size, hostel_available = EXCLUDED.hostel_available, scholarship_available = EXCLUDED.scholarship_available, updated_at = now()
   RETURNING id INTO v_cid;
   IF NOT EXISTS (SELECT 1 FROM public.courses WHERE college_id = v_cid) THEN
@@ -260,11 +260,11 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.courses (college_id, name, degree, stream, duration, total_fees, eligibility, intake, exam_required) VALUES (v_cid, 'B.Sc (Hons.) Nursing', 'B.Sc Nursing', 'Medical', '4 Years', 6500, '10+2 PCB + AIIMS Nursing Exam', 96, 'AIIMS Nursing');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.cutoffs WHERE college_id = v_cid) THEN
-    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'NEET UG', 'MBBS', 'General', 2025, '47', 'AIR 1â€“47');
+    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'NEET UG', 'MBBS', 'General', 2025, '47', 'AIR 1–47');
     INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'NEET UG', 'MBBS', 'OBC', 2025, '186', 'AIR <= 186');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'AIIMS Stipend & ICMR STS Research Grant', 'AIIMS / ICMR', 'â‚¹30,000+ monthly internship stipend + research grants', 'All MBBS interns & selected student researchers', 'Rolling', 'https://www.aiims.edu');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'AIIMS Stipend & ICMR STS Research Grant', 'AIIMS / ICMR', '₹30,000+ monthly internship stipend + research grants', 'All MBBS interns & selected student researchers', 'Rolling', 'https://www.aiims.edu');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Dr. Tanya Sharma', 'MBBS', 2024, 4.9, 5.0, 4.9, 4.8, 4.8, 'Dream institution for every medical aspirant', 'Negligible fees, top clinical faculty, massive case diversity, Pulse fest.', 'High workload during residency and clinical postings.', true);
@@ -319,7 +319,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'NEET UG', 'MBBS (Deemed)', 'General', 2025, '42000', '590+ Marks');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'Freeship & Kalam-Pai Scholarship', 'MAHE Manipal', '20% to 100% MBBS tuition waiver', 'Top 100â€“5,000 NEET UG AIR ranks', 'MCC Counselling', 'https://manipal.edu');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'Freeship & Kalam-Pai Scholarship', 'MAHE Manipal', '20% to 100% MBBS tuition waiver', 'Top 100–5,000 NEET UG AIR ranks', 'MCC Counselling', 'https://manipal.edu');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Dr. Rhea Pinto', 'MBBS', 2024, 4.6, 4.7, 4.5, 4.8, 4.7, 'Amazing university town and USMLE guidance', 'Vibrant student town, world-class library, strong USMLE/PLAB prep culture.', 'High private deemed tuition fee.', true);
@@ -335,7 +335,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.courses (college_id, name, degree, stream, duration, total_fees, eligibility, intake, exam_required) VALUES (v_cid, 'LL.B. (Hons.)', 'LL.B', 'Law', '3 Years', 1250000, 'Bachelor''s Degree + NLSAT', 120, 'NLSAT');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.cutoffs WHERE college_id = v_cid) THEN
-    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'CLAT', 'B.A., LL.B. (Hons.)', 'General', 2025, '107', 'AIR 1â€“107');
+    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'CLAT', 'B.A., LL.B. (Hons.)', 'General', 2025, '107', 'AIR 1–107');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
     INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'NLSIU Need-Based Financial Aid', 'NLSIU / Law Firm Endowments', '25% to 100% tuition & hostel waiver', 'Annual family income & asset review', 'August', 'https://www.nls.ac.in');
@@ -353,10 +353,10 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.courses (college_id, name, degree, stream, duration, total_fees, eligibility, intake, exam_required) VALUES (v_cid, 'B.A., LL.B. (Hons.)', 'BA LL.B', 'Law', '5 Years', 1680000, '10+2 + AILET', 120, 'AILET');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.cutoffs WHERE college_id = v_cid) THEN
-    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'AILET', 'B.A., LL.B. (Hons.)', 'General', 2025, '75', 'AIR 1â€“75');
+    INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'AILET', 'B.A., LL.B. (Hons.)', 'General', 2025, '75', 'AIR 1–75');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'NLU Delhi Merit-cum-Means Waiver', 'NLU Delhi', '50%â€“100% tuition remission', 'Income ceiling & academic standing', 'September', 'https://nludelhi.ac.in');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'NLU Delhi Merit-cum-Means Waiver', 'NLU Delhi', '50%–100% tuition remission', 'Income ceiling & academic standing', 'September', 'https://nludelhi.ac.in');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Devansh Bhatia', 'B.A., LL.B. (Hons.)', 2024, 4.8, 4.8, 4.8, 4.8, 4.7, 'Best campus infra among NLUs', 'Air-conditioned hostels, Supreme Court proximity, strong research centers.', 'Dwarka Sector 14 is a bit far from central Delhi.', true);
@@ -396,7 +396,7 @@ DO $$ DECLARE v_cid uuid; BEGIN
     INSERT INTO public.cutoffs (college_id, exam_name, program, category, year, closing_rank, percentile_or_score) VALUES (v_cid, 'CUET UG', 'B.A. LL.B. (Hons.)', 'General', 2025, 'Merit', '520+ / 650');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scholarships WHERE college_id = v_cid) THEN
-    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'BHU Merit & Central Sector Scholarships', 'BHU / UGC', 'Full tuition waiver + â‚¹12,000â€“â‚¹20,000/yr', 'Merit & family income criteria', 'November', 'https://www.bhu.ac.in');
+    INSERT INTO public.scholarships (college_id, title, provider, amount_summary, eligibility, deadline, apply_url) VALUES (v_cid, 'BHU Merit & Central Sector Scholarships', 'BHU / UGC', 'Full tuition waiver + ₹12,000–₹20,000/yr', 'Merit & family income criteria', 'November', 'https://www.bhu.ac.in');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.reviews WHERE college_id = v_cid) THEN
     INSERT INTO public.reviews (college_id, author_name, program, graduation_year, overall_rating, academics_rating, placements_rating, infra_rating, campus_rating, title, pros, cons, verified) VALUES (v_cid, 'Utkarsh Tiwari', 'B.A. LL.B. Hons', 2024, 4.6, 4.5, 4.2, 4.5, 4.9, 'Unmatched campus heritage and affordability', 'Huge green campus, low hostel & tuition fees, great library (Sayaji Rao Gaekwad).', 'Administrative processes can be slow.', true);

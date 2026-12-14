@@ -91,7 +91,8 @@
       if (totalPart !== '*') total = Number(totalPart);
     }
 
-    const data = res.status === 204 ? null : await res.json();
+    const rawBody = await res.text();
+    const data = rawBody ? JSON.parse(rawBody) : null;
     return { data, total };
   }
 
@@ -392,12 +393,12 @@
   async function submitApplication(payload) {
     const cfg = getConfig();
     if (cfg.isSupabase) {
-      const { data } = await supabaseFetch('applications', {
+      await supabaseFetch('applications', {
         method: 'POST',
-        headers: { Prefer: 'return=representation' },
+        headers: { Prefer: 'return=minimal' },
         body: JSON.stringify(payload),
       });
-      return { record: data && data[0], mode: 'supabase' };
+      return { record: payload, mode: 'supabase' };
     }
 
     const existing = readStorageJson(LOCAL_APPLICATIONS_KEY, []);
