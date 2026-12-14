@@ -62,12 +62,17 @@
       throw new Error('Supabase is not configured.');
     }
 
+    const token = options.bearerToken || cfg.anonKey;
     const headers = {
       apikey: cfg.anonKey,
-      Authorization: `Bearer ${options.bearerToken || cfg.anonKey}`,
       'Content-Type': 'application/json',
       ...(options.headers || {}),
     };
+
+    // Only attach Bearer header for JWTs (eyJ...); sb_publishable_/sb_secret_ keys authenticate via apikey.
+    if (token && token.startsWith('eyJ')) {
+      headers.Authorization = `Bearer ${token}`;
+    }
 
     const res = await fetch(`${cfg.url}/rest/v1/${path}`, {
       ...options,

@@ -1,11 +1,8 @@
 // Admission Scholar runtime configuration
-// Leave SUPABASE_URL and SUPABASE_ANON_KEY empty to run in Starter Dataset Mode
-// using data/colleges-starter.json + browser localStorage.
-// Once your Supabase project is ready, paste your Project URL and anon key below
-// (or connect directly from the "Import / DB" modal in the app).
+// Configured for live Supabase PostgreSQL (public URL + publishable key only; RLS enforced).
 
 window.ADMISSION_SCHOLAR_CONFIG = {
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: '',
+  SUPABASE_URL: 'https://ezggsnwpktsyihdjzvgo.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_HpZmRHbFe1NfGWu2uS_gEA_c81svgs0',
   PAGE_SIZE: 12,
 };

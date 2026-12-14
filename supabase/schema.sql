@@ -216,3 +216,10 @@ create policy "Authenticated manage cutoffs" on public.cutoffs for all to authen
 
 drop policy if exists "Authenticated manage scholarships" on public.scholarships;
 create policy "Authenticated manage scholarships" on public.scholarships for all to authenticated using (true) with check (true);
+
+-- Explicit role grants (required when applying schema via psql / CI)
+grant usage on schema public to anon, authenticated;
+grant select on public.colleges, public.courses, public.cutoffs, public.scholarships, public.reviews, public.questions to anon, authenticated;
+grant insert on public.reviews, public.questions, public.applications to anon, authenticated;
+grant all on public.colleges, public.courses, public.cutoffs, public.scholarships to authenticated;
+
