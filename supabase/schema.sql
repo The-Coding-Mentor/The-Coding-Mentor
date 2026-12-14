@@ -33,15 +33,30 @@ create table if not exists public.colleges (
   hostel_available boolean not null default true,
   scholarship_available boolean not null default true,
   aishe_code text,
+  category text,
+  institution_type text,
+  affiliating_university text,
+  location_area text,
+  data_source text not null default 'curated',
   featured boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 
--- Fast search & filter indexes for 10,000+ records
+-- Alter support for existing deployments
+alter table public.colleges add column if not exists category text;
+alter table public.colleges add column if not exists institution_type text;
+alter table public.colleges add column if not exists affiliating_university text;
+alter table public.colleges add column if not exists location_area text;
+alter table public.colleges add column if not exists data_source text not null default 'curated';
+
+-- Fast search & filter indexes for 10,000+ to 70,000+ records
 create index if not exists idx_colleges_state on public.colleges (state);
 create index if not exists idx_colleges_ownership on public.colleges (ownership);
+create index if not exists idx_colleges_category on public.colleges (category);
 create index if not exists idx_colleges_nirf on public.colleges (nirf_rank nulls last);
+create index if not exists idx_colleges_rating on public.colleges (rating_avg desc);
+create unique index if not exists idx_colleges_aishe_code on public.colleges (aishe_code) where aishe_code is not null;
 create index if not exists idx_colleges_streams on public.colleges using gin (streams);
 create index if not exists idx_colleges_exams on public.colleges using gin (exams_accepted);
 create index if not exists idx_colleges_fts on public.colleges using gin (
@@ -222,4 +237,23 @@ grant usage on schema public to anon, authenticated;
 grant select on public.colleges, public.courses, public.cutoffs, public.scholarships, public.reviews, public.questions to anon, authenticated;
 grant insert on public.reviews, public.questions, public.applications to anon, authenticated;
 grant all on public.colleges, public.courses, public.cutoffs, public.scholarships to authenticated;
+
+-- Fast aggregated facets RPC for 10,000+ to 72,000+ institutions
+create or replace function public.get_college_facets()
+returns jsonb
+language sql
+stable
+security definer
+as $$
+  select jsonb_build_object(
+    'totalCount', (select count(*) from public.colleges),
+    'states', coalesce((select jsonb_agg(s order by s) from (select distinct state as s from public.colleges where state is not null and state <> '') t), '[]'::jsonb),
+    'ownerships', coalesce((select jsonb_agg(o order by o) from (select distinct ownership as o from public.colleges where ownership is not null) t), '[]'::jsonb),
+    'categories', coalesce((select jsonb_agg(c order by c) from (select distinct category as c from public.colleges where category is not null and category <> '') t), '[]'::jsonb),
+    'streams', coalesce((select jsonb_agg(st order by st) from (select distinct unnest(streams) as st from public.colleges) t where st is not null and st <> ''), '[]'::jsonb),
+    'exams', coalesce((select jsonb_agg(ex order by ex) from (select distinct unnest(exams_accepted) as ex from public.colleges) t where ex is not null and ex <> ''), '[]'::jsonb)
+  );
+$$;
+
+grant execute on function public.get_college_facets() to anon, authenticated;
 

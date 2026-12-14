@@ -1,5 +1,7 @@
 (() => {
   const SUPABASE_CFG_KEY = 'admission_scholar_supabase_config';
+  const SCHOLARDB_KEY_STORAGE = 'admission_scholar_scholardb_key';
+  const SCHOLARDB_BASE = 'https://scholardb.dev/api/public';
   const LOCAL_REVIEWS_KEY = 'admission_scholar_local_reviews';
   const LOCAL_QUESTIONS_KEY = 'admission_scholar_local_questions';
   const LOCAL_APPLICATIONS_KEY = 'admission_scholar_local_applications';
@@ -63,8 +65,9 @@
     }
 
     const token = options.bearerToken || cfg.anonKey;
+    const isSecretApiKey = Boolean(options.bearerToken && options.bearerToken.startsWith('sb_secret_'));
     const headers = {
-      apikey: cfg.anonKey,
+      apikey: isSecretApiKey ? options.bearerToken : cfg.anonKey,
       'Content-Type': 'application/json',
       ...(options.headers || {}),
     };
@@ -159,14 +162,14 @@
   function buildSupabaseOrder(sortKey) {
     switch (sortKey) {
       case 'package_desc':
-        return 'avg_package_lpa.desc.nullslast';
+        return 'avg_package_lpa.desc.nullslast,name.asc';
       case 'fees_asc':
-        return 'total_fees_min.asc.nullslast';
+        return 'total_fees_min.asc.nullslast,name.asc';
       case 'rating_desc':
-        return 'rating_avg.desc.nullslast';
+        return 'rating_avg.desc.nullslast,nirf_rank.asc.nullslast';
       case 'nirf_asc':
       default:
-        return 'nirf_rank.asc.nullslast,rating_avg.desc';
+        return 'nirf_rank.asc.nullslast,rating_avg.desc,name.asc';
     }
   }
 
@@ -178,6 +181,7 @@
     const stream = (filters.stream || '').trim();
     const state = (filters.state || '').trim();
     const ownership = (filters.ownership || '').trim();
+    const category = (filters.category || '').trim();
     const exam = (filters.exam || '').trim();
     const maxFee = Number(filters.maxFee) || 0;
     const sort = filters.sort || 'nirf_asc';
@@ -191,7 +195,7 @@
 
       if (query) {
         const cleanQ = query.replace(/[,()]/g, ' ').trim();
-        params.set('or', `(name.ilike.*${cleanQ}*,short_name.ilike.*${cleanQ}*,city.ilike.*${cleanQ}*,state.ilike.*${cleanQ}*)`);
+        params.set('or', `(name.ilike.*${cleanQ}*,short_name.ilike.*${cleanQ}*,city.ilike.*${cleanQ}*,state.ilike.*${cleanQ}*,aishe_code.ilike.*${cleanQ}*)`);
       }
       if (stream && stream !== 'All') {
         params.set('streams', `cs.{"${stream.replace(/"/g, '\\"')}"}`);
@@ -201,6 +205,9 @@
       }
       if (ownership) {
         params.set('ownership', `eq.${ownership}`);
+      }
+      if (category) {
+        params.set('category', `eq.${category}`);
       }
       if (exam) {
         params.set('exams_accepted', `cs.{"${exam.replace(/"/g, '\\"')}"}`);
@@ -233,6 +240,7 @@
           col.short_name,
           col.city,
           col.state,
+          col.aishe_code,
           ...(col.streams || []),
           ...(col.exams_accepted || []),
         ]
@@ -243,6 +251,7 @@
       if (stream && stream !== 'All' && !(col.streams || []).includes(stream)) return false;
       if (state && col.state !== state) return false;
       if (ownership && col.ownership !== ownership) return false;
+      if (category && col.category !== category) return false;
       if (exam && !(col.exams_accepted || []).includes(exam)) return false;
       if (maxFee > 0 && Number(col.total_fees_min || 0) > maxFee) return false;
       return true;
@@ -263,7 +272,22 @@
   async function fetchFacets() {
     const cfg = getConfig();
     if (cfg.isSupabase) {
-      const { data } = await supabaseFetch('colleges?select=state,ownership,streams,exams_accepted&limit=2000');
+      try {
+        const { data } = await supabaseFetch('rpc/get_college_facets', { method: 'POST', body: '{}' });
+        if (data && Array.isArray(data.states)) {
+          return {
+            totalCount: Number(data.totalCount || 0),
+            states: data.states || [],
+            ownerships: data.ownerships || [],
+            categories: data.categories || [],
+            streams: data.streams || [],
+            exams: data.exams || [],
+          };
+        }
+      } catch {
+        // Fallback if RPC not present
+      }
+      const { data } = await supabaseFetch('colleges?select=state,ownership,category,streams,exams_accepted&limit=2000');
       return extractFacets(data || []);
     }
     const all = await loadStarterColleges();
@@ -273,19 +297,23 @@
   function extractFacets(rows) {
     const states = new Set();
     const ownerships = new Set();
+    const categories = new Set();
     const streams = new Set();
     const exams = new Set();
 
     for (const row of rows) {
       if (row.state) states.add(row.state);
       if (row.ownership) ownerships.add(row.ownership);
+      if (row.category) categories.add(row.category);
       (row.streams || []).forEach((s) => streams.add(s));
       (row.exams_accepted || []).forEach((e) => exams.add(e));
     }
 
     return {
+      totalCount: rows.length,
       states: Array.from(states).sort(),
       ownerships: Array.from(ownerships).sort(),
+      categories: Array.from(categories).sort(),
       streams: Array.from(streams).sort(),
       exams: Array.from(exams).sort(),
     };
@@ -568,6 +596,11 @@
           highlights: r.highlights || [],
           overview: r.overview,
           aishe_code: r.aishe_code,
+          category: r.category || null,
+          institution_type: r.institution_type || null,
+          affiliating_university: r.affiliating_university || null,
+          location_area: r.location_area || null,
+          data_source: r.data_source || 'imported',
         }));
 
         await supabaseFetch('colleges?on_conflict=slug', {
@@ -592,6 +625,134 @@
     return { count: records.length, mode: 'starter' };
   }
 
+  // --- ScholarDB (scholardb.dev) API Integration ---
+  function getScholarDbKey() {
+    const saved = readStorageJson(SCHOLARDB_KEY_STORAGE, '');
+    return typeof saved === 'string' ? saved.trim() : '';
+  }
+
+  function saveRuntimeScholarDbKey(key) {
+    const cleaned = String(key || '').trim();
+    if (!cleaned) {
+      try {
+        localStorage.removeItem(SCHOLARDB_KEY_STORAGE);
+      } catch {
+        // Ignore
+      }
+      return '';
+    }
+    writeStorageJson(SCHOLARDB_KEY_STORAGE, cleaned);
+    return cleaned;
+  }
+
+  function inferScholarDbStreams(name, type) {
+    const text = `${name || ''} ${type || ''}`.toLowerCase();
+    const list = [];
+    if (/engineering|technology|polytechnic|\biit\b|\bnit\b|\biiit\b|technical/.test(text)) list.push('Engineering');
+    if (/management|business|commerce|\bmba\b|\biim\b|xlri/.test(text)) list.push('Management');
+    if (/medical|medicine|dental|ayurved|nursing|pharmacy|aiims|health|homoeo|veterinary/.test(text)) list.push('Medical');
+    if (/\blaw\b|legal|nlsiu|\bnlu\b/.test(text)) list.push('Law');
+    if (/design|architecture|fashion|planning/.test(text)) list.push('Design');
+    if (list.length === 0) list.push('Arts & Science');
+    return list;
+  }
+
+  function mapScholarDbItem(item) {
+    const code = String(item.code || '').trim();
+    const name = String(item.name || '').replace(/^[:'"\s]+|['"]+$/g, '').trim();
+    const city = String(item.city || '').trim();
+    const state = String(item.state || '').trim();
+    let website = String(item.website || '').trim();
+    if (!website || /^(na|nil|-)$/i.test(website)) website = '';
+    else if (!/^https?:\/\//i.test(website)) website = `https://${website}`;
+
+    const t = `${item.type || ''} ${item.management || ''}`.toLowerCase();
+    let ownership = 'Government';
+    if (t.includes('deemed')) ownership = 'Deemed';
+    else if (t.includes('private') || t.includes('unaided') || t.includes('un-aided')) ownership = 'Private';
+    else if (t.includes('autonomous')) ownership = 'Autonomous';
+
+    const streams = inferScholarDbStreams(name, item.type);
+    const slug = `${slugify(code)}-${slugify(name)}`.slice(0, 80);
+
+    return {
+      slug,
+      name,
+      short_name: String(item.shortName || '').trim() || name.slice(0, 24),
+      city,
+      state,
+      country: 'India',
+      ownership,
+      established_year: item.yearEstablished ? Number(item.yearEstablished) : null,
+      rating_avg: 0,
+      review_count: 0,
+      streams,
+      exams_accepted: [],
+      website,
+      brochure_url: website,
+      approvals: item.type ? [item.type] : [],
+      highlights: [],
+      overview: `${name} is a ${item.type || item.category || 'higher education'} institution located in ${city}, ${state}${item.university ? ` affiliated with ${item.university}` : ''}.`,
+      aishe_code: code,
+      category: item.category || null,
+      institution_type: item.type || null,
+      affiliating_university: item.university || null,
+      location_area: item.location || null,
+      data_source: 'scholardb',
+    };
+  }
+
+  async function scholarDbFetch(path, apiKey) {
+    const key = (apiKey || getScholarDbKey() || '').trim();
+    if (!key) throw new Error('ScholarDB API key is required.');
+    const res = await fetch(`${SCHOLARDB_BASE}${path}`, {
+      headers: { Authorization: `Bearer ${key}` },
+    });
+    const rate = {
+      plan: res.headers.get('X-Plan') || '',
+      limit: res.headers.get('X-RateLimit-Limit') || '',
+      remaining: res.headers.get('X-RateLimit-Remaining') || '',
+      used: res.headers.get('X-RateLimit-Used') || '',
+    };
+    const json = await res.json();
+    if (!res.ok) {
+      const msg = (json && json.error && json.error.message) || `ScholarDB error (${res.status})`;
+      throw new Error(msg);
+    }
+    return { json, rate };
+  }
+
+  async function syncScholarDbToSupabase({ apiKey, category, state, page, limit, supabaseAdminToken }) {
+    const params = new URLSearchParams();
+    if (category) params.set('category', category);
+    if (state) params.set('state', state);
+    params.set('page', String(page || 1));
+    params.set('limit', String(Math.min(500, Math.max(1, Number(limit) || 250))));
+
+    const { json, rate } = await scholarDbFetch(`/v1/institutions?${params.toString()}`, apiKey);
+    const mapped = (json.data || []).map(mapScholarDbItem).filter((c) => c.name && c.city && c.state && c.aishe_code);
+    const importRes = await bulkImportColleges(mapped, supabaseAdminToken);
+
+    return {
+      imported: importRes.count,
+      mode: importRes.mode,
+      totalInScholarDb: json.total,
+      pages: json.pages,
+      rate,
+    };
+  }
+
+  async function resolveWithScholarDb(query) {
+    const key = getScholarDbKey();
+    if (!key || !query || query.trim().length < 2) return null;
+    try {
+      const { json } = await scholarDbFetch(`/v1/resolve?name=${encodeURIComponent(query.trim())}`, key);
+      return json;
+    } catch {
+      return null;
+    }
+  }
+
   function getSampleCsv() {
     return [
       'aishe_code,name,short_name,city,state,ownership,established_year,nirf_rank,streams,exams_accepted,total_fees_min,total_fees_max,avg_package_lpa,website,overview',
@@ -603,6 +764,10 @@
   window.AdmissionDataService = {
     getConfig,
     saveRuntimeSupabaseConfig,
+    getScholarDbKey,
+    saveRuntimeScholarDbKey,
+    syncScholarDbToSupabase,
+    resolveWithScholarDb,
     fetchColleges,
     fetchFacets,
     fetchCollegeDetails,

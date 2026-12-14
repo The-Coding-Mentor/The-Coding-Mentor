@@ -6,10 +6,11 @@
   const appState = {
     view: 'home', // 'home' | 'listing' | 'detail'
     allColleges: [],
-    facets: { states: [], ownerships: [], streams: [], exams: [] },
+    facets: { totalCount: 0, states: [], ownerships: [], categories: [], streams: [], exams: [] },
     listing: {
       query: '',
       stream: 'All',
+      category: '',
       state: '',
       ownership: '',
       exam: '',
@@ -200,7 +201,9 @@
 
   async function handleHashRoute() {
     const hash = window.location.hash || '#home';
-    if (hash.startsWith('#college/')) {
+    if (!hash || hash === '#home') {
+      setView('home');
+    } else if (hash.startsWith('#college/')) {
       const slug = decodeURIComponent(hash.slice('#college/'.length));
       await openDetailPage(slug);
     } else if (hash === '#colleges') {
@@ -218,7 +221,12 @@
     const cfg = Data.getConfig();
     const label = document.getElementById('dataModeLabel');
     const pill = document.getElementById('openImportModalBtn');
-    if (label) label.textContent = cfg.isSupabase ? 'Supabase Live' : 'Starter DB';
+    const count = appState.facets.totalCount;
+    if (label) {
+      label.textContent = cfg.isSupabase
+        ? (count > 0 ? `Supabase Live (${count.toLocaleString('en-IN')})` : 'Supabase Live')
+        : 'Starter DB';
+    }
     if (pill) pill.classList.toggle('live', cfg.isSupabase);
   }
 
@@ -231,6 +239,7 @@
       ]);
       appState.allColleges = collegesRes.items || [];
       appState.facets = facets;
+      updateDataModeBadge();
 
       populateDropdowns();
       renderHomepageSections();
@@ -289,7 +298,13 @@
     const chipsEl = document.getElementById('heroPopularChips');
 
     if (heroEl) heroEl.style.background = slide.gradient;
-    if (titleEl) titleEl.textContent = slide.title;
+    if (titleEl) {
+      if (appState.home.heroIndex === 0 && appState.facets.totalCount > 25) {
+        titleEl.textContent = `Search Over ${appState.facets.totalCount.toLocaleString('en-IN')}+ Colleges, Courses & Scholarships`;
+      } else {
+        titleEl.textContent = slide.title;
+      }
+    }
     if (capEl) capEl.textContent = slide.caption;
     document.querySelectorAll('#heroDots .hero-dot').forEach((dot, idx) => {
       dot.classList.toggle('active', idx === appState.home.heroIndex);
@@ -523,6 +538,7 @@
     const L = appState.listing;
     const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
     setVal('listStreamFilter', L.stream);
+    setVal('listCategoryFilter', L.category);
     setVal('listStateFilter', L.state);
     setVal('listOwnershipFilter', L.ownership);
     setVal('listExamFilter', L.exam);
@@ -553,6 +569,7 @@
       const res = await Data.fetchColleges({
         query: appState.listing.query,
         stream: appState.listing.stream,
+        category: appState.listing.category,
         state: appState.listing.state,
         ownership: appState.listing.ownership,
         exam: appState.listing.exam,
@@ -578,6 +595,7 @@
     const chips = [];
     if (L.query) chips.push({ key: 'query', label: `Search: "${L.query}"` });
     if (L.stream && L.stream !== 'All') chips.push({ key: 'stream', label: L.stream });
+    if (L.category) chips.push({ key: 'category', label: `Category: ${L.category}` });
     if (L.state) chips.push({ key: 'state', label: L.state });
     if (L.ownership) chips.push({ key: 'ownership', label: L.ownership });
     if (L.exam) chips.push({ key: 'exam', label: L.exam });
@@ -990,17 +1008,21 @@
       const peers = [col, ...appState.allColleges.filter((p) => p.slug !== col.slug && (!mainStream || (p.streams || []).includes(mainStream))).slice(0, 2)];
       main.innerHTML = `<div class="detail-card"><h2>Quick Peer Comparison</h2>${buildCompareTableHtml(peers)}</div>`;
     } else {
-      // 'info' default tab (Collegedunia Key Updates + Overview + Highlights + Courses Preview)
+      // 'info' default tab (Collegedunia Key Updates + Overview + Institution Metadata + Courses Preview)
+      const highlightsHtml = (col.highlights || []).length
+        ? `<div class="updates-cream-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>Key Admission Highlights &amp; Updates</strong>
+              <span class="rank-pill">2026 Cycle</span>
+            </div>
+            <ul style="padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:0.86rem;">
+              ${col.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+            </ul>
+          </div>`
+        : '';
+
       main.innerHTML = `
-        <div class="updates-cream-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong>Key Admission Highlights &amp; Updates</strong>
-            <span class="rank-pill">2026 Cycle</span>
-          </div>
-          <ul style="padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:0.86rem;">
-            ${(col.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
-          </ul>
-        </div>
+        ${highlightsHtml}
 
         <div class="detail-card">
           <h2>About ${escapeHtml(col.name)}</h2>
@@ -1010,24 +1032,33 @@
             <div class="predictor-card"><span class="table-sub">Average Package</span><strong>${escapeHtml(formatPackage(col.avg_package_lpa))}</strong></div>
             <div class="predictor-card"><span class="table-sub">Highest Package</span><strong>${escapeHtml(formatPackage(col.highest_package_lpa))}</strong></div>
           </div>
+
+          <div style="margin-top:16px;">
+            ${col.aishe_code ? `<div class="kv-row"><span>Institution Code</span><strong>${escapeHtml(col.aishe_code)}</strong></div>` : ''}
+            ${col.institution_type ? `<div class="kv-row"><span>Institution Type</span><strong>${escapeHtml(col.institution_type)}</strong></div>` : ''}
+            ${col.affiliating_university ? `<div class="kv-row"><span>Affiliating University</span><strong>${escapeHtml(col.affiliating_university)}</strong></div>` : ''}
+            ${col.location_area ? `<div class="kv-row"><span>Campus Setting</span><strong>${escapeHtml(col.location_area)}</strong></div>` : ''}
+            ${col.website ? `<div class="kv-row"><span>Official Website</span><a class="link-blue" href="${escapeHtml(col.website)}" target="_blank" rel="noopener noreferrer">${escapeHtml(col.website)}</a></div>` : ''}
+          </div>
         </div>
 
-        <div class="detail-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <h2>Courses Offered</h2>
-            <button type="button" class="link-orange" data-switch-detail-tab="courses">View All Courses &rsaquo;</button>
-          </div>
-          <div class="cd-table-wrap">
-            <table class="cd-table">
-              <thead><tr><th>Course</th><th>Duration</th><th>Total Fees</th><th>Exam</th></tr></thead>
-              <tbody>
-                ${(col.courses || []).slice(0, 3).map((cr) => `
-                  <tr><td><strong>${escapeHtml(cr.name)}</strong></td><td>${escapeHtml(cr.duration)}</td><td class="fee-green">${escapeHtml(formatInr(cr.total_fees))}</td><td>${escapeHtml(cr.exam_required || '—')}</td></tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        ${(col.courses || []).length ? `
+          <div class="detail-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h2>Courses Offered</h2>
+              <button type="button" class="link-orange" data-switch-detail-tab="courses">View All Courses &rsaquo;</button>
+            </div>
+            <div class="cd-table-wrap">
+              <table class="cd-table">
+                <thead><tr><th>Course</th><th>Duration</th><th>Total Fees</th><th>Exam</th></tr></thead>
+                <tbody>
+                  ${col.courses.slice(0, 3).map((cr) => `
+                    <tr><td><strong>${escapeHtml(cr.name)}</strong></td><td>${escapeHtml(cr.duration)}</td><td class="fee-green">${escapeHtml(formatInr(cr.total_fees))}</td><td>${escapeHtml(cr.exam_required || '—')}</td></tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>` : ''}
       `;
     }
   }
@@ -1392,6 +1423,7 @@
   // Listing View Controls
   [
     ['listStreamFilter', 'stream'],
+    ['listCategoryFilter', 'category'],
     ['listStateFilter', 'state'],
     ['listOwnershipFilter', 'ownership'],
     ['listExamFilter', 'exam'],
@@ -1580,6 +1612,14 @@
     openListingWithFilters({ query: q });
   });
 
+  overlaySearchInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const q = overlaySearchInput.value.trim();
+      searchOverlay.hidden = true;
+      openListingWithFilters({ query: q });
+    }
+  });
+
   // Goal Modal
   const goalModal = document.getElementById('goalModal');
   const goalModalGrid = document.getElementById('goalModalGrid');
@@ -1745,13 +1785,15 @@
     }
   });
 
-  // Supabase & CSV Importer Modal
+  // Supabase, CSV & ScholarDB Importer Modal
   const importModal = document.getElementById('importModal');
   ['openImportModalBtn', 'footerImportBtn'].forEach((id) => {
     document.getElementById(id)?.addEventListener('click', () => {
       const cfg = Data.getConfig();
       document.getElementById('supabaseUrlInput').value = cfg.url;
       document.getElementById('supabaseKeyInput').value = cfg.anonKey;
+      const sdbInput = document.getElementById('scholarDbKeyInput');
+      if (sdbInput) sdbInput.value = Data.getScholarDbKey();
       importModal.hidden = false;
     });
   });
@@ -1763,6 +1805,49 @@
     document.querySelectorAll('#importTabs .tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
     document.getElementById('importTabSupabase').hidden = t !== 'supabase';
     document.getElementById('importTabCsv').hidden = t !== 'csv';
+    const sdbPane = document.getElementById('importTabScholarDb');
+    if (sdbPane) sdbPane.hidden = t !== 'scholardb';
+  });
+
+  document.getElementById('saveScholarDbKeyBtn')?.addEventListener('click', () => {
+    const key = document.getElementById('scholarDbKeyInput')?.value.trim() || '';
+    Data.saveRuntimeScholarDbKey(key);
+    const msg = document.getElementById('scholarDbMsg');
+    if (msg) {
+      msg.textContent = key ? 'ScholarDB API key saved in browser storage.' : 'Cleared ScholarDB API key.';
+      msg.className = 'form-feedback success';
+    }
+  });
+
+  document.getElementById('scholarDbSyncForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('scholarDbMsg');
+    const apiKey = document.getElementById('scholarDbKeyInput')?.value.trim() || '';
+    if (!apiKey) {
+      msg.textContent = 'Enter your ScholarDB API key (udb_...) first.';
+      msg.className = 'form-feedback error';
+      return;
+    }
+    Data.saveRuntimeScholarDbKey(apiKey);
+    msg.textContent = 'Syncing institutions from ScholarDB...';
+    msg.className = 'form-feedback';
+    try {
+      const res = await Data.syncScholarDbToSupabase({
+        apiKey,
+        category: document.getElementById('scholarDbCategory').value,
+        state: document.getElementById('scholarDbState').value.trim(),
+        page: Number(document.getElementById('scholarDbPage').value) || 1,
+        limit: Number(document.getElementById('scholarDbLimit').value) || 250,
+        supabaseAdminToken: document.getElementById('scholarDbSupaToken').value.trim(),
+      });
+      const rem = res.rate && res.rate.remaining ? ` (${res.rate.remaining} daily ScholarDB requests remaining)` : '';
+      msg.textContent = `Synced ${res.imported} institutions into ${res.mode === 'supabase' ? 'Supabase PostgreSQL' : 'Starter storage'}${rem}.`;
+      msg.className = 'form-feedback success';
+      await refreshAllData();
+    } catch (err) {
+      msg.textContent = err.message;
+      msg.className = 'form-feedback error';
+    }
   });
 
   document.getElementById('supabaseConfigForm')?.addEventListener('submit', async (e) => {
