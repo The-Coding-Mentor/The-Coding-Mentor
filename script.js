@@ -217,21 +217,7 @@
   window.addEventListener('hashchange', handleHashRoute);
 
   // --- Data Bootstrap ---
-  function updateDataModeBadge() {
-    const cfg = Data.getConfig();
-    const label = document.getElementById('dataModeLabel');
-    const pill = document.getElementById('openImportModalBtn');
-    const count = appState.facets.totalCount;
-    if (label) {
-      label.textContent = cfg.isSupabase
-        ? (count > 0 ? `Supabase Live (${count.toLocaleString('en-IN')})` : 'Supabase Live')
-        : 'Starter DB';
-    }
-    if (pill) pill.classList.toggle('live', cfg.isSupabase);
-  }
-
   async function refreshAllData() {
-    updateDataModeBadge();
     try {
       const [collegesRes, facets] = await Promise.all([
         Data.fetchColleges({ page: 1, pageSize: 100, sort: 'nirf_asc' }),
@@ -239,7 +225,6 @@
       ]);
       appState.allColleges = collegesRes.items || [];
       appState.facets = facets;
-      updateDataModeBadge();
 
       populateDropdowns();
       renderHomepageSections();
@@ -1782,133 +1767,6 @@
     } catch (err) {
       msgEl.textContent = err.message;
       msgEl.className = 'form-feedback error';
-    }
-  });
-
-  // Supabase, CSV & ScholarDB Importer Modal
-  const importModal = document.getElementById('importModal');
-  ['openImportModalBtn', 'footerImportBtn'].forEach((id) => {
-    document.getElementById(id)?.addEventListener('click', () => {
-      const cfg = Data.getConfig();
-      document.getElementById('supabaseUrlInput').value = cfg.url;
-      document.getElementById('supabaseKeyInput').value = cfg.anonKey;
-      const sdbInput = document.getElementById('scholarDbKeyInput');
-      if (sdbInput) sdbInput.value = Data.getScholarDbKey();
-      importModal.hidden = false;
-    });
-  });
-
-  document.getElementById('importTabs')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-import-tab]');
-    if (!btn) return;
-    const t = btn.getAttribute('data-import-tab');
-    document.querySelectorAll('#importTabs .tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-    document.getElementById('importTabSupabase').hidden = t !== 'supabase';
-    document.getElementById('importTabCsv').hidden = t !== 'csv';
-    const sdbPane = document.getElementById('importTabScholarDb');
-    if (sdbPane) sdbPane.hidden = t !== 'scholardb';
-  });
-
-  document.getElementById('saveScholarDbKeyBtn')?.addEventListener('click', () => {
-    const key = document.getElementById('scholarDbKeyInput')?.value.trim() || '';
-    Data.saveRuntimeScholarDbKey(key);
-    const msg = document.getElementById('scholarDbMsg');
-    if (msg) {
-      msg.textContent = key ? 'ScholarDB API key saved in browser storage.' : 'Cleared ScholarDB API key.';
-      msg.className = 'form-feedback success';
-    }
-  });
-
-  document.getElementById('scholarDbSyncForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const msg = document.getElementById('scholarDbMsg');
-    const apiKey = document.getElementById('scholarDbKeyInput')?.value.trim() || '';
-    if (!apiKey) {
-      msg.textContent = 'Enter your ScholarDB API key (udb_...) first.';
-      msg.className = 'form-feedback error';
-      return;
-    }
-    Data.saveRuntimeScholarDbKey(apiKey);
-    msg.textContent = 'Syncing institutions from ScholarDB...';
-    msg.className = 'form-feedback';
-    try {
-      const res = await Data.syncScholarDbToSupabase({
-        apiKey,
-        category: document.getElementById('scholarDbCategory').value,
-        state: document.getElementById('scholarDbState').value.trim(),
-        page: Number(document.getElementById('scholarDbPage').value) || 1,
-        limit: Number(document.getElementById('scholarDbLimit').value) || 250,
-        supabaseAdminToken: document.getElementById('scholarDbSupaToken').value.trim(),
-      });
-      const rem = res.rate && res.rate.remaining ? ` (${res.rate.remaining} daily ScholarDB requests remaining)` : '';
-      msg.textContent = `Synced ${res.imported} institutions into ${res.mode === 'supabase' ? 'Supabase PostgreSQL' : 'Starter storage'}${rem}.`;
-      msg.className = 'form-feedback success';
-      await refreshAllData();
-    } catch (err) {
-      msg.textContent = err.message;
-      msg.className = 'form-feedback error';
-    }
-  });
-
-  document.getElementById('supabaseConfigForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const url = document.getElementById('supabaseUrlInput').value.trim();
-    const key = document.getElementById('supabaseKeyInput').value.trim();
-    Data.saveRuntimeSupabaseConfig(url, key);
-    document.getElementById('supabaseConfigMsg').textContent = 'Updated! Refreshing directory...';
-    document.getElementById('supabaseConfigMsg').className = 'form-feedback success';
-    await refreshAllData();
-  });
-
-  document.getElementById('resetSupabaseBtn')?.addEventListener('click', async () => {
-    Data.saveRuntimeSupabaseConfig('', '');
-    document.getElementById('supabaseConfigMsg').textContent = 'Cleared browser override.';
-    document.getElementById('supabaseConfigMsg').className = 'form-feedback success';
-    await refreshAllData();
-  });
-
-  document.getElementById('downloadSampleCsvBtn')?.addEventListener('click', () => {
-    const blob = new Blob([Data.getSampleCsv()], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'admission-scholar-sample.csv';
-    a.click();
-    URL.revokeObjectURL(url);
-  });
-
-  document.getElementById('importFileInput')?.addEventListener('change', async (e) => {
-    const file = e.target.files?.[0];
-    const preview = document.getElementById('importPreviewBox');
-    if (!file || !preview) return;
-    const text = await file.text();
-    const rows = file.name.toLowerCase().endsWith('.json')
-      ? (JSON.parse(text) || []).map(Data.normalizeImportedCollege).filter((c) => c.name && c.city && c.state)
-      : Data.parseCsv(text);
-    appState.parsedImportRows = rows;
-    preview.hidden = false;
-    preview.innerHTML = rows.length
-      ? `<strong>${rows.length} colleges parsed</strong> — ${rows.slice(0, 3).map((r) => escapeHtml(r.name)).join(', ')}`
-      : 'No valid rows found (requires name, city, state).';
-  });
-
-  document.getElementById('csvImportForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const msg = document.getElementById('importResultMsg');
-    if (!appState.parsedImportRows.length) {
-      msg.textContent = 'Select a valid CSV/JSON file first.';
-      msg.className = 'form-feedback error';
-      return;
-    }
-    try {
-      const token = document.getElementById('importAuthTokenInput').value.trim();
-      const res = await Data.bulkImportColleges(appState.parsedImportRows, token);
-      msg.textContent = `Imported ${res.count} colleges (${res.mode}).`;
-      msg.className = 'form-feedback success';
-      await refreshAllData();
-    } catch (err) {
-      msg.textContent = err.message;
-      msg.className = 'form-feedback error';
     }
   });
 

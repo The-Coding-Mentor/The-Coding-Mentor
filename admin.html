@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Console — Admission Scholar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261214d" />
+  <link rel="stylesheet" href="admin.css?v=20261214d" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('admission_scholar_theme');
+        document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="header-left">
+        <a href="index.html" class="brand" aria-label="Admission Scholar Public Site">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </span>
+          <span class="brand-name">Admission<strong>Scholar</strong></span>
+        </a>
+        <span class="admin-badge">Admin Console</span>
+      </div>
+
+      <div class="header-right">
+        <span id="adminUserEmail" class="muted-small" style="color:#d1d5db;" hidden></span>
+        <a href="index.html" class="btn-outline-light btn-sm">View Public Site</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+        </button>
+        <button type="button" class="btn-orange btn-sm" id="adminSignOutBtn" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW (Visible only when unauthenticated) -->
+  <main id="adminLoginView" class="admin-login-wrap">
+    <section class="admin-login-card" aria-label="Administrator Login">
+      <div class="admin-login-head">
+        <span class="promo-eyebrow">Restricted Access</span>
+        <h1>Administrator Sign In</h1>
+        <p class="muted-small">Sign in with your Supabase administrator account to manage colleges, applications, reviews, Q&amp;A, and data imports.</p>
+      </div>
+
+      <form id="adminLoginForm" class="stacked-form">
+        <div class="form-field">
+          <label for="adminEmailInput">Admin Email</label>
+          <input type="email" id="adminEmailInput" placeholder="admin@scholaradmission.com" autocomplete="email" required />
+        </div>
+        <div class="form-field">
+          <label for="adminPasswordInput">Password</label>
+          <input type="password" id="adminPasswordInput" placeholder="Enter password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn-orange btn-full" id="adminLoginSubmitBtn">Sign In to Console</button>
+        <p class="form-feedback" id="adminLoginMsg" role="status" aria-live="polite"></p>
+      </form>
+
+      <details class="admin-setup-note">
+        <summary>First-time admin setup (Supabase)</summary>
+        <p style="margin-top:6px;">Create your user in <strong>Supabase &rarr; Authentication &rarr; Users</strong>, then authorize them in SQL Editor:</p>
+        <pre>INSERT INTO public.admin_users (user_id, email)
+SELECT id, email FROM auth.users
+WHERE email = 'your-admin@email.com';</pre>
+      </details>
+    </section>
+  </main>
+
+  <!-- AUTHENTICATED ADMIN DASHBOARD -->
+  <main id="adminDashboard" class="page-container admin-shell" hidden>
+    <section class="admin-kpi-grid" aria-label="Platform Statistics">
+      <div class="kpi-card"><span>Total Institutions</span><strong id="kpiColleges">—</strong></div>
+      <div class="kpi-card"><span>Student Applications</span><strong id="kpiApplications">—</strong></div>
+      <div class="kpi-card"><span>Unanswered Q&amp;A</span><strong id="kpiPendingQa">—</strong></div>
+      <div class="kpi-card"><span>Reviews</span><strong id="kpiReviews">—</strong></div>
+    </section>
+
+    <div class="admin-tabs" id="adminNavTabs" role="tablist">
+      <button type="button" class="pill-tab active" data-admin-tab="applications">Applications &amp; Leads</button>
+      <button type="button" class="pill-tab" data-admin-tab="colleges">Manage Colleges</button>
+      <button type="button" class="pill-tab" data-admin-tab="moderation">Q&amp;A &amp; Reviews</button>
+      <button type="button" class="pill-tab" data-admin-tab="import">Bulk CSV / JSON Import</button>
+      <button type="button" class="pill-tab" data-admin-tab="scholardb">ScholarDB Sync</button>
+    </div>
+
+    <!-- TAB 1: APPLICATIONS -->
+    <section class="admin-panel" id="tabPanelApplications">
+      <div class="admin-panel-head">
+        <div>
+          <h2>Student Applications &amp; Counselling Leads</h2>
+          <p class="muted-small">Submitted via Common Application Form and Homepage Alerts bar.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-outline btn-sm" id="exportAppsCsvBtn">Export CSV</button>
+          <button type="button" class="btn-outline btn-sm" id="refreshAppsBtn">Refresh</button>
+        </div>
+      </div>
+      <div class="cd-table-wrap">
+        <table class="cd-table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Contact</th>
+              <th>Stream &amp; Score</th>
+              <th>Shortlisted Colleges</th>
+              <th>Notes</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminAppsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: MANAGE COLLEGES -->
+    <section class="admin-panel" id="tabPanelColleges" hidden>
+      <div class="admin-panel-head">
+        <div class="admin-search-row">
+          <input type="search" id="adminCollegeSearch" placeholder="Search colleges by name, city, state, or code..." />
+          <button type="button" class="btn-outline btn-sm" id="adminCollegeSearchBtn">Search</button>
+        </div>
+        <button type="button" class="btn-orange btn-sm" id="adminAddCollegeBtn">+ Add College</button>
+      </div>
+
+      <div class="cd-table-wrap">
+        <table class="cd-table">
+          <thead>
+            <tr>
+              <th>Code / Rank</th>
+              <th>Institution</th>
+              <th>Location</th>
+              <th>Category &amp; Ownership</th>
+              <th>Fees / Avg Pkg</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminCollegesBody"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination-bar">
+        <button type="button" class="btn-outline btn-sm" id="adminPrevColBtn">Previous</button>
+        <span class="page-indicator" id="adminColPageInd">Page 1</span>
+        <button type="button" class="btn-outline btn-sm" id="adminNextColBtn">Next</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: Q&A & REVIEWS MODERATION -->
+    <section class="admin-panel" id="tabPanelModeration" hidden>
+      <div class="admin-panel-head">
+        <h2>Questions &amp; Reviews Moderation</h2>
+        <button type="button" class="btn-outline btn-sm" id="refreshModerationBtn">Refresh</button>
+      </div>
+
+      <h3 style="margin-bottom:10px;">Recent Questions</h3>
+      <div id="adminQaList" style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;"></div>
+
+      <h3 style="margin-bottom:10px;">Recent Reviews</h3>
+      <div id="adminReviewsList" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </section>
+
+    <!-- TAB 4: CSV / JSON IMPORT -->
+    <section class="admin-panel" id="tabPanelImport" hidden>
+      <div class="admin-panel-head">
+        <div>
+          <h2>Bulk CSV / JSON Import</h2>
+          <p class="muted-small">Uses your authenticated administrator session to upsert records in batches of 200.</p>
+        </div>
+        <button type="button" class="btn-outline btn-sm" id="downloadSampleCsvBtn">Download Sample CSV</button>
+      </div>
+
+      <form id="csvImportForm" class="stacked-form" style="max-width:560px;">
+        <div class="form-field">
+          <label for="importFileInput">Select <code>.csv</code> or <code>.json</code> File</label>
+          <input type="file" id="importFileInput" accept=".csv,.json" required />
+        </div>
+        <div id="importPreviewBox" class="import-preview" hidden></div>
+        <button type="submit" class="btn-orange" style="width:fit-content;">Import Colleges</button>
+        <p class="form-feedback" id="importResultMsg" role="status"></p>
+      </form>
+    </section>
+
+    <!-- TAB 5: SCHOLARDB SYNC -->
+    <section class="admin-panel" id="tabPanelScholardb" hidden>
+      <div class="admin-panel-head">
+        <div>
+          <h2>ScholarDB (scholardb.dev) Sync</h2>
+          <p class="muted-small">Sync batches from 72,973+ Indian institutions directly into Supabase using your administrator session.</p>
+        </div>
+      </div>
+
+      <form id="scholarDbSyncForm" class="stacked-form" style="max-width:580px;">
+        <div class="form-field">
+          <label for="scholarDbKeyInput">ScholarDB API Key (<code>udb_...</code>)</label>
+          <input type="password" id="scholarDbKeyInput" placeholder="udb_..." required />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="scholarDbCategory">Category</label>
+            <select id="scholarDbCategory">
+              <option value="university">Universities</option>
+              <option value="college" selected>Colleges</option>
+              <option value="standalone">Standalone Institutes</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="scholarDbState">State (optional)</label>
+            <input type="text" id="scholarDbState" placeholder="e.g. Delhi, Karnataka" />
+          </div>
+          <div class="form-field">
+            <label for="scholarDbPage">Page Number</label>
+            <input type="number" id="scholarDbPage" value="1" min="1" />
+          </div>
+          <div class="form-field">
+            <label for="scholarDbLimit">Batch Size (max 500)</label>
+            <input type="number" id="scholarDbLimit" value="250" min="1" max="500" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-outline" id="saveScholarDbKeyBtn">Save Key Locally</button>
+          <button type="submit" class="btn-orange">Fetch &amp; Sync to Supabase</button>
+        </div>
+        <p class="form-feedback" id="scholarDbMsg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ADD / EDIT COLLEGE MODAL -->
+  <div class="modal-backdrop" id="adminCollegeModal" hidden role="dialog" aria-modal="true" aria-labelledby="adminCollegeModalTitle">
+    <div class="modal-dialog modal-large">
+      <div class="modal-header">
+        <div>
+          <span class="promo-eyebrow">Institution Record</span>
+          <h2 id="adminCollegeModalTitle">Add / Edit College</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="adminCollegeModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="adminCollegeForm" class="stacked-form">
+          <input type="hidden" id="editCollegeId" />
+          <div class="form-grid-2">
+            <div class="form-field"><label for="editColName">Full Name *</label><input type="text" id="editColName" required /></div>
+            <div class="form-field"><label for="editColSlug">Slug *</label><input type="text" id="editColSlug" required /></div>
+            <div class="form-field"><label for="editColShort">Short Name</label><input type="text" id="editColShort" /></div>
+            <div class="form-field"><label for="editColCode">AISHE / ScholarDB Code</label><input type="text" id="editColCode" /></div>
+            <div class="form-field"><label for="editColCity">City *</label><input type="text" id="editColCity" required /></div>
+            <div class="form-field"><label for="editColState">State *</label><input type="text" id="editColState" required /></div>
+            <div class="form-field">
+              <label for="editColOwnership">Ownership</label>
+              <select id="editColOwnership">
+                <option value="Government">Government</option>
+                <option value="Private">Private</option>
+                <option value="Deemed">Deemed</option>
+                <option value="Autonomous">Autonomous</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="editColCategory">Category</label>
+              <select id="editColCategory">
+                <option value="university">university</option>
+                <option value="college">college</option>
+                <option value="standalone">standalone</option>
+              </select>
+            </div>
+            <div class="form-field"><label for="editColNirf">NIRF Rank</label><input type="number" id="editColNirf" min="1" /></div>
+            <div class="form-field"><label for="editColFeeMin">Min Total Fees (INR)</label><input type="number" id="editColFeeMin" min="0" /></div>
+            <div class="form-field"><label for="editColFeeMax">Max Total Fees (INR)</label><input type="number" id="editColFeeMax" min="0" /></div>
+            <div class="form-field"><label for="editColAvgPkg">Avg Package (LPA)</label><input type="number" step="0.1" id="editColAvgPkg" min="0" /></div>
+            <div class="form-field"><label for="editColStreams">Streams (comma-separated)</label><input type="text" id="editColStreams" placeholder="Engineering, Management" /></div>
+            <div class="form-field"><label for="editColExams">Exams Accepted (comma-separated)</label><input type="text" id="editColExams" placeholder="JEE Main, GATE" /></div>
+          </div>
+          <div class="form-field"><label for="editColWebsite">Official Website</label><input type="url" id="editColWebsite" placeholder="https://..." /></div>
+          <div class="form-field"><label for="editColOverview">Overview</label><textarea id="editColOverview" rows="3"></textarea></div>
+          <div class="btn-row">
+            <button type="submit" class="btn-orange">Save Institution</button>
+            <p class="form-feedback" id="adminCollegeFormMsg" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js?v=20261214d"></script>
+  <script src="services/dataService.js?v=20261214d"></script>
+  <script src="admin.js?v=20261214d"></script>
+</body>
+</html>

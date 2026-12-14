@@ -181,6 +181,24 @@ create table if not exists public.applications (
   created_at timestamptz not null default now()
 );
 
+-- 8. Admin Allowlist (governs all write/PII policies via public.is_admin())
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  email text not null unique,
+  created_at timestamptz not null default now()
+);
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+as $$
+  select exists (
+    select 1 from public.admin_users where user_id = auth.uid()
+  );
+$$;
+
 -- Row Level Security (RLS)
 alter table public.colleges enable row level security;
 alter table public.courses enable row level security;
@@ -189,6 +207,7 @@ alter table public.scholarships enable row level security;
 alter table public.reviews enable row level security;
 alter table public.questions enable row level security;
 alter table public.applications enable row level security;
+alter table public.admin_users enable row level security;
 
 -- Public read access for directory tables
 drop policy if exists "Public read colleges" on public.colleges;
@@ -219,24 +238,41 @@ create policy "Public insert questions" on public.questions for insert with chec
 drop policy if exists "Public insert applications" on public.applications;
 create policy "Public insert applications" on public.applications for insert with check (true);
 
--- Authenticated admin writes for bulk college/course/cutoff/scholarship imports
+-- Admin-only management policies (strictly enforced via public.is_admin())
 drop policy if exists "Authenticated manage colleges" on public.colleges;
-create policy "Authenticated manage colleges" on public.colleges for all to authenticated using (true) with check (true);
+create policy "Authenticated manage colleges" on public.colleges for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Authenticated manage courses" on public.courses;
-create policy "Authenticated manage courses" on public.courses for all to authenticated using (true) with check (true);
+create policy "Authenticated manage courses" on public.courses for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Authenticated manage cutoffs" on public.cutoffs;
-create policy "Authenticated manage cutoffs" on public.cutoffs for all to authenticated using (true) with check (true);
+create policy "Authenticated manage cutoffs" on public.cutoffs for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Authenticated manage scholarships" on public.scholarships;
-create policy "Authenticated manage scholarships" on public.scholarships for all to authenticated using (true) with check (true);
+create policy "Authenticated manage scholarships" on public.scholarships for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "Admin manage applications" on public.applications;
+create policy "Admin manage applications" on public.applications for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "Admin manage reviews" on public.reviews;
+create policy "Admin manage reviews" on public.reviews for update to authenticated using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "Admin delete reviews" on public.reviews;
+create policy "Admin delete reviews" on public.reviews for delete to authenticated using (public.is_admin());
+
+drop policy if exists "Admin manage questions" on public.questions;
+create policy "Admin manage questions" on public.questions for update to authenticated using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "Admin delete questions" on public.questions;
+create policy "Admin delete questions" on public.questions for delete to authenticated using (public.is_admin());
 
 -- Explicit role grants (required when applying schema via psql / CI)
 grant usage on schema public to anon, authenticated;
 grant select on public.colleges, public.courses, public.cutoffs, public.scholarships, public.reviews, public.questions to anon, authenticated;
 grant insert on public.reviews, public.questions, public.applications to anon, authenticated;
-grant all on public.colleges, public.courses, public.cutoffs, public.scholarships to authenticated;
+grant all on public.colleges, public.courses, public.cutoffs, public.scholarships, public.applications to authenticated;
+grant update, delete on public.reviews, public.questions to authenticated;
+grant execute on function public.is_admin() to authenticated;
 
 -- Fast aggregated facets RPC for 10,000+ to 72,000+ institutions
 create or replace function public.get_college_facets()

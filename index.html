@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261214c" />
+  <link rel="stylesheet" href="styles.css?v=20261214d" />
   <script>
     (function () {
       try {
@@ -97,11 +97,6 @@
               </div>
             </div>
           </div>
-
-          <button type="button" class="db-pill" id="openImportModalBtn" title="Supabase DB &amp; CSV Importer">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span id="dataModeLabel">Supabase Live</span>
-          </button>
 
           <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
             <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -659,11 +654,10 @@
           <a href="#colleges" data-footer-state="Telangana">Telangana</a>
         </div>
         <div class="footer-col">
-          <h4>Platform &amp; Data</h4>
+          <h4>Resources</h4>
           <a href="#predictor-section" data-nav-anchor="#predictor-section">College Predictor</a>
           <a href="#scholarships-section" data-nav-anchor="#scholarships-section">Scholarships</a>
           <button type="button" class="footer-link-btn" id="footerCafBtn">Common Application</button>
-          <button type="button" class="footer-link-btn" id="footerImportBtn">Supabase DB &amp; CSV Import</button>
           <a href="mailto:hello@scholaradmission.com">hello@scholaradmission.com</a>
         </div>
       </div>
@@ -671,7 +665,7 @@
       <div class="footer-bottom">
         <p>&copy; <span id="year">2026</span> Admission Scholar (scholaradmission.com). All rights reserved.</p>
         <div class="footer-badges">
-          <span>Powered by Supabase PostgreSQL</span>
+          <span>Verified Colleges, Cutoffs &amp; Scholarships</span>
         </div>
       </div>
     </div>
@@ -880,116 +874,9 @@
     </div>
   </div>
 
-  <!-- SUPABASE DB & BULK CSV/JSON IMPORTER MODAL -->
-  <div class="modal-backdrop" id="importModal" hidden role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <span class="promo-eyebrow">PostgreSQL &amp; Bulk Ingestion</span>
-          <h2 id="importModalTitle">Supabase DB &amp; CSV Importer</h2>
-        </div>
-        <button type="button" class="modal-close" data-close-modal="importModal" aria-label="Close">&times;</button>
-      </div>
-
-      <div class="modal-tabs" id="importTabs">
-        <button type="button" class="tab-btn active" data-import-tab="supabase">1. Supabase Connection</button>
-        <button type="button" class="tab-btn" data-import-tab="csv">2. Bulk CSV / JSON Import</button>
-        <button type="button" class="tab-btn" data-import-tab="scholardb">3. ScholarDB Sync</button>
-      </div>
-
-      <div class="modal-body">
-        <div id="importTabSupabase" class="import-pane">
-          <p class="muted-small" style="margin-bottom: 12px;">
-            Connected via <code>config.js</code> by default. You can override the Supabase Project URL &amp; Publishable/Anon Key here or revert to Starter mode.
-          </p>
-          <form id="supabaseConfigForm" class="stacked-form">
-            <div class="form-field">
-              <label for="supabaseUrlInput">Supabase Project URL</label>
-              <input type="url" id="supabaseUrlInput" placeholder="https://your-project-id.supabase.co" />
-            </div>
-            <div class="form-field">
-              <label for="supabaseKeyInput">Supabase Publishable / Anon Key</label>
-              <input type="text" id="supabaseKeyInput" placeholder="sb_publishable_..." />
-            </div>
-            <div class="btn-row">
-              <button type="submit" class="btn-orange">Save &amp; Connect</button>
-              <button type="button" class="btn-outline" id="resetSupabaseBtn">Clear Override</button>
-            </div>
-            <p class="form-feedback" id="supabaseConfigMsg" role="status"></p>
-          </form>
-        </div>
-
-        <div id="importTabCsv" class="import-pane" hidden>
-          <p class="muted-small" style="margin-bottom: 12px;">
-            Upload NIRF, AISHE, or custom <code>.csv</code> / <code>.json</code> college lists to upsert in batches of 200.
-          </p>
-          <div class="btn-row" style="margin-bottom: 12px;">
-            <button type="button" class="btn-outline" id="downloadSampleCsvBtn">Download Sample CSV Template</button>
-          </div>
-          <form id="csvImportForm" class="stacked-form">
-            <div class="form-field">
-              <label for="importFileInput">Select CSV or JSON File</label>
-              <input type="file" id="importFileInput" accept=".csv,.json" required />
-            </div>
-            <div class="form-field">
-              <label for="importAuthTokenInput">Admin JWT / Secret Token (required for Supabase RLS writes)</label>
-              <input type="password" id="importAuthTokenInput" placeholder="Optional in Starter Mode; required for Supabase writes" />
-            </div>
-            <div id="importPreviewBox" class="import-preview" hidden></div>
-            <button type="submit" class="btn-orange" id="runImportBtn">Import Colleges</button>
-            <p class="form-feedback" id="importResultMsg" role="status"></p>
-          </form>
-        </div>
-
-        <div id="importTabScholarDb" class="import-pane" hidden>
-          <p class="muted-small" style="margin-bottom: 12px;">
-            Connect your <strong>ScholarDB (scholardb.dev)</strong> key in browser storage (never pushed to GitHub) to sync additional batches from 72,973+ Indian institutions into Supabase or enable shorthand alias lookup (e.g. <code>iitb</code>).
-          </p>
-          <form id="scholarDbSyncForm" class="stacked-form">
-            <div class="form-field">
-              <label for="scholarDbKeyInput">ScholarDB API Key (<code>udb_...</code>)</label>
-              <input type="password" id="scholarDbKeyInput" placeholder="udb_..." />
-            </div>
-            <div class="form-grid-2">
-              <div class="form-field">
-                <label for="scholarDbCategory">Category</label>
-                <select id="scholarDbCategory">
-                  <option value="university">Universities</option>
-                  <option value="college" selected>Colleges</option>
-                  <option value="standalone">Standalone Institutes</option>
-                </select>
-              </div>
-              <div class="form-field">
-                <label for="scholarDbState">State (optional)</label>
-                <input type="text" id="scholarDbState" placeholder="e.g. Karnataka, Delhi" />
-              </div>
-              <div class="form-field">
-                <label for="scholarDbPage">Page Number</label>
-                <input type="number" id="scholarDbPage" value="1" min="1" />
-              </div>
-              <div class="form-field">
-                <label for="scholarDbLimit">Batch Size (max 500)</label>
-                <input type="number" id="scholarDbLimit" value="250" min="1" max="500" />
-              </div>
-            </div>
-            <div class="form-field">
-              <label for="scholarDbSupaToken">Supabase Admin JWT / Secret Token (required for Supabase RLS writes)</label>
-              <input type="password" id="scholarDbSupaToken" placeholder="Optional for Starter storage; required for Supabase writes" />
-            </div>
-            <div class="btn-row">
-              <button type="button" class="btn-outline" id="saveScholarDbKeyBtn">Save Key Only</button>
-              <button type="submit" class="btn-orange" id="syncScholarDbBtn">Fetch &amp; Sync Batch</button>
-            </div>
-            <p class="form-feedback" id="scholarDbMsg" role="status"></p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="config.js?v=20261214c"></script>
-  <script src="data/portalMeta.js?v=20261214c"></script>
-  <script src="services/dataService.js?v=20261214c"></script>
-  <script src="script.js?v=20261214c"></script>
+  <script src="config.js?v=20261214d"></script>
+  <script src="data/portalMeta.js?v=20261214d"></script>
+  <script src="services/dataService.js?v=20261214d"></script>
+  <script src="script.js?v=20261214d"></script>
 </body>
 </html>
